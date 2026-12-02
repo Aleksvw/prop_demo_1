@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coastal Key Management · Tier Demos</title>
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --black: #000;
+            --white: #fff;
+            --gray-100: #f7f7f7;
+            --gray-200: #eee;
+            --gray-300: #ddd;
+            --gray-500: #666;
+            --gray-700: #333;
+            --yellow: #f5c842;
+            --turquoise: #3fbfb0;
+            --turquoise-dark: #2a9d8f;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--white);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: var(--black);
+            font-size: 16px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        .section { padding: 5rem 0; }
+
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 500;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        h1 em { font-style: normal; border-bottom: 4px solid var(--turquoise); }
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        p { color: var(--gray-700); max-width: 60ch; }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding: 0.35rem 0.8rem;
+            border: 1px solid var(--black);
+        }
+        .section-label.accent { border-color: var(--turquoise); color: var(--turquoise-dark); }
+        .section-label.yellow { border-color: var(--yellow); background: var(--yellow); }
+
+        /* ---------- HEADER ---------- */
+        header {
+            border-bottom: 1px solid var(--black);
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: -0.3px;
+            text-decoration: none;
+            color: var(--black);
+        }
+        .logo-mark {
+            width: 28px;
+            height: 28px;
+            background: var(--yellow);
+            border: 2px solid var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .header-meta {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gray-500);
+            font-weight: 600;
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            padding: 4.5rem 0 4rem;
+            border-bottom: 1px solid var(--black);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 180px;
+            height: 180px;
+            background: var(--yellow);
+            opacity: 0.15;
+            z-index: 0;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: -60px;
+            width: 220px;
+            height: 220px;
+            border: 3px solid var(--turquoise);
+            opacity: 0.2;
+            z-index: 0;
+        }
+        .hero .container { position: relative; z-index: 1; }
+        .hero-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            padding: 0.35rem 0.8rem;
+            background: var(--yellow);
+            border: 1px solid var(--black);
+            margin-bottom: 1.5rem;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 55ch;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* ---------- BUTTONS ---------- */
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 1.8rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--black);
+            transition: all 0.2s;
+            cursor: pointer;
+            background: transparent;
+            color: var(--black);
+            font-family: inherit;
+        }
+        .btn-primary { background: var(--black); color: var(--white); }
+        .btn-primary:hover {
+            background: var(--turquoise);
+            border-color: var(--turquoise);
+            color: var(--black);
+        }
+        .btn-secondary:hover { background: var(--gray-100); }
+
+        /* ---------- TIER CARDS ---------- */
+        .tiers { background: var(--gray-100); border-bottom: 1px solid var(--black); }
+        .tiers-header { margin-bottom: 3rem; }
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+        .tier-card {
+            background: var(--white);
+            border: 1px solid var(--black);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+        .tier-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.10);
+        }
+        .tier-card.featured {
+            border-width: 2px;
+        }
+        .tier-card.featured::before {
+            content: 'Most Common';
+            position: absolute;
+            top: -1px;
+            right: -1px;
+            background: var(--yellow);
+            border: 2px solid var(--black);
+            border-top: none;
+            border-right: none;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            padding: 0.35rem 0.7rem;
+        }
+        .tier-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--turquoise);
+        }
+        .tier-card.featured::after { background: var(--yellow); }
+
+        .tier-top {
+            padding: 1.75rem 1.5rem 1.25rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .tier-tag {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: var(--gray-500);
+            margin-bottom: 0.4rem;
+        }
+        .tier-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        .tier-price {
+            font-size: 1.35rem;
+            font-weight: 500;
+            letter-spacing: -0.4px;
+            margin-bottom: 0.2rem;
+        }
+        .tier-price small {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: var(--gray-500);
+            letter-spacing: 0;
+            display: block;
+        }
+        .tier-desc {
+            font-size: 0.85rem;
+            line-height: 1.45;
+            color: var(--gray-700);
+            font-style: italic;
+        }
+
+        .tier-body {
+            padding: 1.25rem 1.5rem;
+            flex: 1;
+        }
+        .tier-list {
+            list-style: none;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+        .tier-list li {
+            padding-left: 1rem;
+            position: relative;
+            margin-bottom: 0.4rem;
+            color: var(--gray-700);
+        }
+        .tier-list li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--turquoise);
+            font-weight: 600;
+        }
+        .tier-card.featured .tier-list li::before { color: var(--turquoise-dark); }
+
+        .tier-cta {
+            padding: 1rem 1.5rem 1.5rem;
+        }
+        .tier-cta .btn {
+            width: 100%;
+            text-align: center;
+            padding: 0.8rem 1rem;
+            font-size: 0.72rem;
+        }
+        .tier-card.featured .tier-cta .btn {
+            background: var(--black);
+            color: var(--white);
+        }
+        .tier-card.featured .tier-cta .btn:hover {
+            background: var(--turquoise);
+            border-color: var(--turquoise);
+            color: var(--black);
+        }
+
+        /* ---------- ABOUT / EXPLAINER ---------- */
+        .explainer { border-bottom: 1px solid var(--black); }
+        .explainer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 3.5rem;
+            align-items: start;
+        }
+        .explainer-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        .explainer-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 0.9rem;
+            display: flex;
+            gap: 0.9rem;
+            align-items: flex-start;
+        }
+        .explainer-list li:last-child { border-bottom: none; }
+        .explainer-num {
+            width: 24px;
+            height: 24px;
+            background: var(--yellow);
+            border: 1px solid var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            padding: 3rem 0 2rem;
+            border-top: 1px solid var(--black);
+            margin-top: auto;
+        }
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .footer-brand { font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
+        .footer-note {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 900px) {
+            .tier-grid { grid-template-columns: 1fr; }
+            .explainer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            h1 { font-size: 2.4rem; }
+            h2 { font-size: 1.8rem; }
+            .hero { padding: 3.5rem 0 3rem; }
+        }
+        @media (max-width: 650px) {
+            .section { padding: 3.5rem 0; }
+            .header-meta { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">CK</span>
+                Coastal Key
+            </a>
+            <div class="header-meta">Tier Demos · 2026</div>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-label">Coastal Key Management · Demo Suite</div>
+            <h1>Three tiers.<br>One <em>vision</em>.</h1>
+            <p>Interactive demos of the three website tiers proposed for a short-term rental management business. Each demo is a single HTML file with working navigation, forms, and simulated backend — click through to explore.</p>
+            <div class="hero-actions">
+                <a href="#tiers" class="btn btn-primary">Explore the Demos</a>
+                <a href="#how" class="btn btn-secondary">How to Read This</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TIER CARDS ================= -->
+    <section class="tiers section" id="tiers">
+        <div class="container">
+            <div class="tiers-header">
+                <span class="section-label accent">Choose a Tier</span>
+                <h2>Three builds, three price points.</h2>
+                <p>Each tier builds on the one before it. Start with the smallest scope that meets your needs — the demos below show exactly what each one looks and feels like.</p>
+            </div>
+
+            <div class="tier-grid">
+                <!-- TIER 1 -->
+                <a href="tier1.html" class="tier-card">
+                    <div class="tier-top">
+                        <div class="tier-tag">Tier 01</div>
+                        <div class="tier-name">Essentials</div>
+                        <div class="tier-price">
+                            $3,500 – $6,000
+                            <small>BSD · design &amp; development</small>
+                        </div>
+                        <div class="tier-desc">A clean, professional storefront to present your services and take bookings or inquiries.</div>
+                    </div>
+                    <div class="tier-body">
+                        <ul class="tier-list">
+                            <li>Customized premium theme</li>
+                            <li>Up to 5 pages + services listing</li>
+                            <li>Inquiry / booking form</li>
+                            <li>Payment gateway (1)</li>
+                            <li>Mobile responsive + basic SEO</li>
+                        </ul>
+                    </div>
+                    <div class="tier-cta">
+                        <span class="btn">View Essentials Demo →</span>
+                    </div>
+                </a>
+
+                <!-- TIER 2 -->
+                <a href="tier2.html" class="tier-card featured">
+                    <div class="tier-top">
+                        <div class="tier-tag">Tier 02</div>
+                        <div class="tier-name">Professional</div>
+                        <div class="tier-price">
+                            $6,000 – $12,000
+                            <small>BSD · design &amp; development</small>
+                        </div>
+                        <div class="tier-desc">A full property portfolio with booking inquiries, payments, and the structure to grow.</div>
+                    </div>
+                    <div class="tier-body">
+                        <ul class="tier-list">
+                            <li>Everything in Essentials</li>
+                            <li>Property portfolio (up to 10)</li>
+                            <li>Per-property booking flow</li>
+                            <li>Deposit / fee payment setup</li>
+                            <li>Analytics + local SEO</li>
+                        </ul>
+                    </div>
+                    <div class="tier-cta">
+                        <span class="btn">View Professional Demo →</span>
+                    </div>
+                </a>
+
+                <!-- TIER 3 -->
+                <a href="tier3.html" class="tier-card">
+                    <div class="tier-top">
+                        <div class="tier-tag">Tier 03</div>
+                        <div class="tier-name">Custom / Growth</div>
+                        <div class="tier-price">
+                            $15,000 – $30,000+
+                            <small>BSD · design &amp; development</small>
+                        </div>
+                        <div class="tier-desc">A tailored platform for owner portals, channel integrations, or complex booking logic.</div>
+                    </div>
+                    <div class="tier-body">
+                        <ul class="tier-list">
+                            <li>Everything in Professional</li>
+                            <li>Owner login / portal</li>
+                            <li>Airbnb / VRBO channel sync</li>
+                            <li>Custom booking logic</li>
+                            <li>CRM / accounting integration</li>
+                        </ul>
+                    </div>
+                    <div class="tier-cta">
+                        <span class="btn">View Custom Demo →</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= EXPLAINER ================= -->
+    <section class="explainer section" id="how">
+        <div class="container explainer-grid">
+            <div>
+                <span class="section-label yellow">About These Demos</span>
+                <h2>What you're looking at.</h2>
+                <p>These are not finished websites — they are <strong>interactive wireframes</strong>. Every page is a single HTML file with all styles and scripts inline. Navigation, forms, and backend behaviours are simulated in JavaScript so you can click through the experience without any setup.</p>
+            </div>
+            <div>
+                <ul class="explainer-list">
+                    <li>
+                        <span class="explainer-num">1</span>
+                        <div><strong>Same visual system across all three.</strong> The header, footer, colours, typography, and button styles are consistent — only the features change between tiers.</div>
+                    </li>
+                    <li>
+                        <span class="explainer-num">2</span>
+                        <div><strong>Real interactions, no backend.</strong> Forms submit with a simulated delay. The owner portal in Tier 3 accepts any login and shows a working dashboard, channel toggles, and statements.</div>
+                    </li>
+                    <li>
+                        <span class="explainer-num">3</span>
+                        <div><strong>Images are placeholders.</strong> All photography is from Unsplash and is free to use. Final builds would use licensed or client-supplied photography.</div>
+                    </li>
+                    <li>
+                        <span class="explainer-num">4</span>
+                        <div><strong>Pricing is indicative.</strong> The ranges shown are starting points — the final scope and price are confirmed after a discovery call.</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">Aleks Vanderpool‑Wallace</div>
+                    <p style="font-size:0.8rem; max-width:32ch;">Independent website design &amp; development · short-term rental management demo suite.</p>
+                </div>
+                <div style="font-size:0.8rem; line-height:1.8;">
+                    <strong style="display:block; text-transform:uppercase; letter-spacing:1px; font-size:0.7rem; margin-bottom:0.4rem;">Contact</strong>
+                    aleksvw@gmail.com
+                </div>
+            </div>
+            <div class="footer-note">
+                <span>© 2026 Aleks Vanderpool‑Wallace. Demo suite for Coastal Key Management.</span>
+                <span>All images via Unsplash · Free to use</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
