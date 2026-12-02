@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+  <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Coastal Key Management · Professional Demo</title>
+        <style>
+        /* ---------- RESET & BASE (inherited from Tier 1) ---------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+      
+      :root {
+        --black: #000;
+          --white: #fff;
+          --gray-100: #f7f7f7;
+          --gray-200: #eee;
+          --gray-300: #ddd;
+          --gray-500: #666;
+          --gray-700: #333;
+          --yellow: #f5c842;
+          --turquoise: #3fbfb0;
+          --turquoise-dark: #2a9d8f;
+      }
+      
+      html { scroll-behavior: smooth; }
+      
+      body {
+        background: var(--white);
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+        color: var(--black);
+        font-size: 16px;
+      }
+      
+      .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+      .section { padding: 5rem 0; }
+      .section-tight { padding: 3.5rem 0; }
+      
+      .section-label {
+        display: inline-block;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        padding: 0.35rem 0.8rem;
+        border: 1px solid var(--black);
+      }
+      .section-label.accent { border-color: var(--turquoise); color: var(--turquoise-dark); }
+      
+      h2 {
+        font-size: 2.2rem;
+        font-weight: 500;
+        letter-spacing: -0.5px;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+      }
+      h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.5rem; }
+      p { color: var(--gray-700); max-width: 60ch; }
+      
+      /* ---------- HEADER / NAV ---------- */
+        header {
+          position: sticky;
+          top: 0;
+          background: var(--white);
+          border-bottom: 1px solid var(--black);
+          z-index: 100;
+        }
+      .nav-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 64px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+        letter-spacing: -0.3px;
+        text-decoration: none;
+        color: var(--black);
+      }
+      .logo-mark {
+        width: 28px;
+        height: 28px;
+        background: var(--yellow);
+        border: 2px solid var(--black);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--black);
+        font-weight: 500;
+        padding-bottom: 0.25rem;
+        border-bottom: 2px solid transparent;
+        transition: border-color 0.2s;
+        cursor: pointer;
+      }
+      .nav-links a:hover { border-bottom-color: var(--turquoise); }
+      .nav-cta {
+        background: var(--black);
+        color: var(--white) !important;
+        padding: 0.6rem 1.2rem;
+        border: 1px solid var(--black);
+        border-bottom: 2px solid transparent !important;
+      }
+      .nav-cta:hover { background: var(--turquoise); border-color: var(--turquoise); }
+      
+      /* ---------- BUTTONS ---------- */
+        .btn {
+          display: inline-block;
+          padding: 0.9rem 1.8rem;
+          font-size: 0.8rem;
+          text-transform: uppercase;
+          letter-spacing: 1.5px;
+          font-weight: 600;
+          text-decoration: none;
+          border: 1px solid var(--black);
+          transition: all 0.2s;
+          cursor: pointer;
+          background: transparent;
+          color: var(--black);
+          font-family: inherit;
+        }
+      .btn-primary { background: var(--black); color: var(--white); }
+      .btn-primary:hover {
+        background: var(--turquoise);
+        border-color: var(--turquoise);
+        color: var(--black);
+      }
+      .btn-secondary:hover { background: var(--gray-100); }
+      .btn-sm { padding: 0.6rem 1.2rem; font-size: 0.7rem; }
+      
+      /* ---------- VIEW SYSTEM ---------- */
+        .view { display: none; }
+      .view.active { display: block; animation: fadeIn 0.3s ease; }
+      
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      /* ---------- HERO (portfolio view) ---------- */
+        .hero {
+          padding: 4rem 0 4rem;
+          border-bottom: 1px solid var(--black);
+        }
+      .hero-label {
+        display: inline-block;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 600;
+        padding: 0.35rem 0.8rem;
+        background: var(--yellow);
+        border: 1px solid var(--black);
+        margin-bottom: 1.5rem;
+      }
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 500;
+        letter-spacing: -1px;
+        line-height: 1.1;
+        margin-bottom: 1rem;
+        max-width: 18ch;
+      }
+      .hero h1 em { font-style: normal; border-bottom: 4px solid var(--turquoise); }
+      .hero p { font-size: 1.05rem; margin-bottom: 2rem; }
+      
+      /* ---------- PORTFOLIO ---------- */
+        .portfolio { background: var(--gray-100); border-bottom: 1px solid var(--black); }
+      .portfolio-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 2.5rem;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+      .filter-bar {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+        background: var(--white);
+        border: 1px solid var(--gray-300);
+        cursor: pointer;
+        font-family: inherit;
+        transition: all 0.2s;
+      }
+      .filter-btn:hover { border-color: var(--black); }
+      .filter-btn.active {
+        background: var(--black);
+        color: var(--white);
+        border-color: var(--black);
+      }
+      
+      .property-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+      .property-card {
+        background: var(--white);
+        border: 1px solid var(--black);
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .property-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      }
+      .property-card:hover .property-img { transform: scale(1.03); }
+      .property-img-wrap {
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        border-bottom: 1px solid var(--black);
+      }
+      .property-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+      .property-body { padding: 1.1rem 1.2rem 1.3rem; }
+      .property-loc {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--turquoise-dark);
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+      }
+      .property-name {
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.2px;
+      }
+      .property-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: var(--gray-500);
+        padding-top: 0.6rem;
+        border-top: 1px solid var(--gray-200);
+      }
+      .property-price { font-weight: 600; color: var(--black); }
+      
+      /* ---------- PROPERTY DETAIL VIEW ---------- */
+        .back-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          font-size: 0.75rem;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          font-weight: 600;
+          text-decoration: none;
+          color: var(--black);
+          margin-bottom: 1.5rem;
+          cursor: pointer;
+          border-bottom: 1px solid var(--black);
+          padding-bottom: 2px;
+        }
+      .back-link:hover { color: var(--turquoise-dark); border-color: var(--turquoise-dark); }
+      
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 2.5rem;
+        align-items: start;
+        margin-bottom: 3rem;
+      }
+      .detail-gallery { display: flex; flex-direction: column; gap: 0.75rem; }
+      .detail-hero {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border: 1px solid var(--black);
+        display: block;
+      }
+      .detail-thumbs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.5rem;
+      }
+      .detail-thumbs img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border: 1px solid var(--gray-300);
+        cursor: pointer;
+        transition: border-color 0.2s;
+      }
+      .detail-thumbs img:hover { border-color: var(--black); }
+      .detail-thumbs img.active { border-color: var(--turquoise); border-width: 2px; }
+      
+      .booking-box {
+        border: 1px solid var(--black);
+        padding: 1.5rem;
+        background: var(--white);
+        position: sticky;
+        top: 90px;
+      }
+      .booking-box .section-label { margin-bottom: 0.75rem; }
+      .booking-price {
+        font-size: 1.8rem;
+        font-weight: 500;
+        letter-spacing: -0.5px;
+        margin-bottom: 0.15rem;
+      }
+      .booking-price small {
+        font-size: 0.75rem;
+        color: var(--gray-500);
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+      .booking-box hr {
+        border: none;
+        border-top: 1px solid var(--gray-200);
+        margin: 1rem 0;
+      }
+      .detail-features {
+        list-style: none;
+        margin-bottom: 1.25rem;
+      }
+      .detail-features li {
+        padding: 0.4rem 0;
+        font-size: 0.82rem;
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px dashed var(--gray-200);
+      }
+      .detail-features li span:first-child { color: var(--gray-500); }
+      .detail-features li span:last-child { font-weight: 600; }
+      .booking-box .btn { width: 100%; text-align: center; }
+      
+      .detail-description h2 { margin-bottom: 1rem; }
+      .detail-description p { margin-bottom: 1rem; }
+      
+      /* ---------- BOOKING FORM VIEW ---------- */
+        .booking-form-wrap {
+          max-width: 640px;
+          margin: 0 auto;
+        }
+      .form-card {
+        border: 1px solid var(--black);
+        padding: 2rem;
+        background: var(--white);
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+      }
+      .form-group { display: flex; flex-direction: column; }
+      .form-group.full { grid-column: 1 / -1; }
+      .form-group label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        padding: 0.75rem;
+        background: var(--white);
+        border: 1px solid var(--gray-300);
+        color: var(--black);
+        font-family: inherit;
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus { border-color: var(--turquoise); }
+      .form-group textarea { resize: vertical; min-height: 80px; }
+      
+      .booking-summary {
+        background: var(--gray-100);
+        border: 1px solid var(--gray-300);
+        padding: 1rem 1.25rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+      .booking-summary .label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--gray-500);
+        margin-bottom: 0.2rem;
+      }
+      .booking-summary .value { font-weight: 600; font-size: 0.95rem; }
+      
+      .form-actions {
+        margin-top: 1.5rem;
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .form-actions .btn { flex: 1; text-align: center; }
+      
+      /* ---------- CONFIRMATION VIEW ---------- */
+        .confirmation {
+          max-width: 560px;
+          margin: 0 auto;
+          text-align: center;
+          padding: 2rem 1rem;
+        }
+      .confirm-icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 1.5rem;
+        background: var(--turquoise);
+        border: 2px solid var(--black);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--white);
+      }
+      .confirmation h2 { margin-bottom: 1rem; }
+      .confirmation p { margin: 0 auto 2rem; }
+      .confirm-details {
+        background: var(--gray-100);
+        border: 1px solid var(--black);
+        padding: 1.25rem 1.5rem;
+        text-align: left;
+        margin-bottom: 2rem;
+      }
+      .confirm-details .row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px dashed var(--gray-300);
+        font-size: 0.85rem;
+      }
+      .confirm-details .row:last-child { border-bottom: none; }
+      .confirm-details .row span:first-child { color: var(--gray-500); }
+      .confirm-details .row span:last-child { font-weight: 600; }
+      
+      /* ---------- FOOTER ---------- */
+        footer {
+          padding: 3rem 0 2rem;
+          border-top: 1px solid var(--black);
+          background: var(--white);
+        }
+      .footer-grid {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+      .footer-brand { font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
+      .footer-note {
+        font-size: 0.75rem;
+        color: var(--gray-500);
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--gray-200);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .demo-badge {
+        display: inline-block;
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 600;
+        padding: 0.25rem 0.6rem;
+        border: 1px solid var(--turquoise);
+        color: var(--turquoise-dark);
+        margin-left: 0.5rem;
+      }
+      
+      /* ---------- BREADCRUMB ---------- */
+        .breadcrumb {
+          padding: 1rem 0 0;
+          font-size: 0.72rem;
+          color: var(--gray-500);
+          text-transform: uppercase;
+          letter-spacing: 1px;
+        }
+      .breadcrumb span { color: var(--black); font-weight: 600; }
+      
+      /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 900px) {
+          .property-grid { grid-template-columns: repeat(2, 1fr); }
+          .detail-grid { grid-template-columns: 1fr; }
+          .booking-box { position: static; }
+        }
+      @media (max-width: 650px) {
+        .property-grid { grid-template-columns: 1fr; }
+        .hero h1 { font-size: 2.2rem; }
+        .form-grid { grid-template-columns: 1fr; }
+        .nav-links { display: none; }
+        .section { padding: 3.5rem 0; }
+        h2 { font-size: 1.8rem; }
+        .detail-thumbs { grid-template-columns: repeat(4, 1fr); }
+      }
+      </style>
+        </head>
+        <body>
+        
+        <!-- ================= HEADER ================= -->
+        <header>
+        <div class="container nav-inner">
+        <a class="logo" onclick="goHome()">
+        <span class="logo-mark">CK</span>
+        Coastal Key
+      </a>
+        <ul class="nav-links">
+        <li><a onclick="showView('portfolio')">Properties</a></li>
+        <li><a onclick="showView('portfolio')">About</a></li>
+        <li><a onclick="showView('portfolio')" class="nav-cta">Book a Stay</a></li>
+        </ul>
+        </div>
+        </header>
+        
+        <!-- ============================================================ -->
+        <!-- VIEW 1: PORTFOLIO (default)                                   -->
+        <!-- ============================================================ -->
+        <div class="view active" id="view-portfolio">
+        
+        <!-- Hero -->
+        <section class="hero">
+        <div class="container">
+        <div class="hero-label">Short-Term Rental Management · Professional</div>
+        <h1>Explore our <em>managed</em> properties.</h1>
+        <p>A curated portfolio of short-term rentals, professionally managed and ready to book. Browse by property, view availability, and submit a booking inquiry in minutes.</p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a class="btn btn-primary" onclick="scrollToPortfolio()">View Properties</a>
+        <a class="btn btn-secondary" onclick="showView('portfolio')">How It Works</a>
+        </div>
+        </div>
+        </section>
+        
+        <!-- Portfolio grid -->
+        <section class="portfolio section" id="portfolioSection">
+        <div class="container">
+        <div class="portfolio-header">
+        <div>
+        <span class="section-label accent">Managed Portfolio</span>
+        <h2>Our properties.</h2>
+        <p>Each property is personally managed with 24/7 guest support, coordinated cleaning, and regular quality checks.</p>
+        </div>
+        <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="villa">Villas</button>
+        <button class="filter-btn" data-filter="apartment">Apartments</button>
+        <button class="filter-btn" data-filter="cottage">Cottages</button>
+        </div>
+        </div>
+        <div class="property-grid" id="propertyGrid">
+        <!-- Cards injected by JS -->
+        </div>
+        </div>
+        </section>
+        
+        <!-- Footer info strip -->
+        <section class="section-tight">
+        <div class="container">
+        <span class="section-label">Why Book With Us</span>
+        <h2>Direct booking, personal service.</h2>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:2rem;">
+        <div>
+        <h3>No Platform Fees</h3>
+        <p style="font-size:0.88rem;">Book direct and skip the middleman. You get the same property, without the added platform markup.</p>
+        </div>
+        <div>
+        <h3>Real Local Support</h3>
+        <p style="font-size:0.88rem;">A real person on the ground, reachable throughout your stay. Not a chatbot, not a call centre.</p>
+        </div>
+        <div>
+        <h3>Flexible Stays</h3>
+        <p style="font-size:0.88rem;">Short breaks or long stays — we work with your dates and needs wherever we can.</p>
+        </div>
+        </div>
+        </div>
+        </section>
+        </div>
+        
+        <!-- ============================================================ -->
+        <!-- VIEW 2: PROPERTY DETAIL                                       -->
+        <!-- ============================================================ -->
+        <div class="view" id="view-detail">
+        <div class="container">
+        <div class="breadcrumb">
+        <a onclick="showView('portfolio')" style="cursor:pointer; color:var(--black); text-decoration:underline;">Properties</a>
+        &nbsp;/&nbsp; <span id="crumbName">Property</span>
+        </div>
+        <div class="section-tight">
+        <a class="back-link" onclick="showView('portfolio')">← Back to all properties</a>
+        <div class="detail-grid">
+        <div class="detail-gallery">
+        <img id="detailHero" class="detail-hero" src="" alt="Property view">
+        <div class="detail-thumbs" id="detailThumbs"></div>
+        </div>
+        <div>
+        <div class="booking-box">
+        <span class="section-label accent">From</span>
+        <div class="booking-price"><span id="detailPrice">$0</span> <small>/ night</small></div>
+        <hr>
+        <ul class="detail-features" id="detailFeatures"></ul>
+        <button class="btn btn-primary" onclick="showView('booking')">Request Booking</button>
+        <p style="font-size:0.72rem; color:var(--gray-500); margin-top:0.75rem; text-align:center;">No payment required to inquire.</p>
+        </div>
+        </div>
+        </div>
+        <div class="detail-description">
+        <span class="section-label">About This Property</span>
+        <h2 id="detailName">Property Name</h2>
+        <p id="detailDesc"></p>
+        <p id="detailDesc2"></p>
+        </div>
+        </div>
+        </div>
+        </div>
+        
+        <!-- ============================================================ -->
+        <!-- VIEW 3: BOOKING FORM                                          -->
+        <!-- ============================================================ -->
+        <div class="view" id="view-booking">
+        <div class="container">
+        <div class="section-tight booking-form-wrap">
+        <a class="back-link" onclick="showView('detail')">← Back to property</a>
+        <span class="section-label accent">Booking Inquiry</span>
+        <h2 style="margin-bottom:0.5rem;">Request your stay.</h2>
+        <p style="margin-bottom:2rem;">Submit your details and preferred dates. We'll confirm availability and next steps within one business day.</p>
+
+                <div class="booking-summary">
+                    <div>
+                        <div class="label">Property</div>
+                        <div class="value" id="summaryProperty">—</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div class="label">Rate</div>
+                        <div class="value" id="summaryRate">—</div>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <form id="bookingForm" novalidate>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="bName">Full Name</label>
+                                <input type="text" id="bName" placeholder="Jane Smith" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bEmail">Email</label>
+                                <input type="email" id="bEmail" placeholder="jane@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bCheckin">Check-in</label>
+                                <input type="date" id="bCheckin" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bCheckout">Check-out</label>
+                                <input type="date" id="bCheckout" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bGuests">Guests</label>
+                                <select id="bGuests">
+                                    <option value="1">1 guest</option>
+                                    <option value="2" selected>2 guests</option>
+                                    <option value="3">3 guests</option>
+                                    <option value="4">4 guests</option>
+                                    <option value="5">5 guests</option>
+                                    <option value="6+">6+ guests</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="bPhone">Phone (optional)</label>
+                                <input type="tel" id="bPhone" placeholder="+1 …">
+                            </div>
+                            <div class="form-group full">
+                                <label for="bNotes">Special requests</label>
+                                <textarea id="bNotes" placeholder="Anything we should know? Early check-in, parking, pets…"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="showView('detail')">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 4: CONFIRMATION                                          -->
+    <!-- ============================================================ -->
+    <div class="view" id="view-confirmation">
+        <div class="container">
+            <div class="section-tight confirmation">
+                <div class="confirm-icon">✓</div>
+                <span class="section-label accent">Inquiry Received</span>
+                <h2>Thank you — we'll be in touch.</h2>
+        <p>Your booking inquiry has been submitted. A member of the Coastal Key team will confirm availability and next steps within one business day.</p>
+        
+        <div class="confirm-details">
+        <div class="row"><span>Property</span><span id="confirmProperty">—</span></div>
+        <div class="row"><span>Check-in</span><span id="confirmCheckin">—</span></div>
+        <div class="row"><span>Check-out</span><span id="confirmCheckout">—</span></div>
+        <div class="row"><span>Guests</span><span id="confirmGuests">—</span></div>
+        <div class="row"><span>Name</span><span id="confirmName">—</span></div>
+        </div>
+        
+        <a class="btn btn-secondary" onclick="goHome()">← Return to Properties</a>
+        </div>
+        </div>
+        </div>
+        
+        <!-- ================= FOOTER ================= -->
+        <footer>
+        <div class="container">
+        <div class="footer-grid">
+        <div>
+        <div class="footer-brand">Coastal Key Management</div>
+        <p style="font-size:0.8rem; max-width:32ch;">Short-term rental management for property owners who value peace of mind.</p>
+        </div>
+        <div style="font-size:0.8rem; line-height:1.8;">
+        <strong style="display:block; text-transform:uppercase; letter-spacing:1px; font-size:0.7rem; margin-bottom:0.4rem;">Contact</strong>
+        hello@coastalkey.example<br>
+        +1 (242) 000-0000
+      </div>
+        </div>
+        <div class="footer-note">
+        <span>© 2026 Coastal Key Management. All rights reserved.</span>
+        <span>Demo website <span class="demo-badge">Tier 2 · Professional</span></span>
+        </div>
+        </div>
+        </footer>
+        
+        <!-- ================= APP LOGIC ================= -->
+        <script>
+        /* ---------- DATA ---------- */
+        const properties = [
+          {
+            id: 'coral-villa',
+            name: 'Coral Villa',
+            location: 'Cable Beach',
+            type: 'villa',
+            price: 420,
+            bedrooms: 3,
+            bathrooms: 2,
+            guests: 6,
+            image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=900&q=80',
+            gallery: [
+              'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=900&q=80',
+              'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=70',
+              'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=400&q=70',
+              'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=400&q=70'
+            ],
+            desc: 'A bright, open-plan villa just two minutes from the sand. Coral Villa features a private pool, shaded veranda, and three spacious bedrooms — ideal for families or a small group of friends.',
+            desc2: 'The kitchen is fully equipped, the living area opens onto the pool deck, and every bedroom has its own split-system AC. Cleaning and linens are included before every arrival.'
+          },
+          {
+            id: 'blue-horizon',
+            name: 'Blue Horizon Apartment',
+            location: 'Paradise Island',
+            type: 'apartment',
+            price: 275,
+            bedrooms: 2,
+            bathrooms: 2,
+            guests: 4,
+            image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80',
+            gallery: [
+              'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80',
+              'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=400&q=70',
+              'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&q=70',
+              'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&q=70'
+            ],
+            desc: 'A modern two-bedroom apartment with unobstructed ocean views from every room. Blue Horizon is a short walk from restaurants, the ferry dock, and the beach.',
+            desc2: 'Floor-to-ceiling windows, a wraparound balcony, and a fully stocked kitchen make this an easy choice for couples or small families who want to be close to everything.'
+          },
+          {
+            id: 'palm-cottage',
+            name: 'Palm Cottage',
+            location: 'Governor\'s Harbour',
+            type: 'cottage',
+            price: 195,
+            bedrooms: 1,
+            bathrooms: 1,
+            guests: 2,
+            image: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=900&q=80',
+            gallery: [
+              'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=900&q=80',
+              'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=70',
+              'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&q=70',
+              'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=70'
+            ],
+            desc: 'A quiet one-bedroom cottage tucked into a tropical garden, five minutes from the beach and a short drive from town. Palm Cottage is our most-booked property for couples.',
+            desc2: 'Private entrance, outdoor shower, and a small kitchenette. Perfect for a quiet week away, with the option of daily cleaning on request.'
+          },
+          {
+            id: 'seabreeze',
+            name: 'Seabreeze Villa',
+            location: 'Lyford Cay',
+            type: 'villa',
+            price: 580,
+            bedrooms: 4,
+            bathrooms: 3,
+            guests: 8,
+            image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80',
+            gallery: [
+              'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80',
+              'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&q=70',
+              'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=400&q=70',
+              'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=400&q=70'
+            ],
+            desc: 'Our flagship property — a four-bedroom villa with a private pool, direct beach access, and a full outdoor kitchen. Seabreeze is designed for groups and extended stays.',
+            desc2: 'Includes daily housekeeping, a welcome hamper on arrival, and a dedicated property manager on call throughout your stay.'
+          },
+          {
+            id: 'harbour-loft',
+            name: 'Harbour Loft',
+            location: 'Nassau Harbour',
+            type: 'apartment',
+            price: 240,
+            bedrooms: 1,
+            bathrooms: 1,
+            guests: 2,
+            image: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=900&q=80',
+            gallery: [
+              'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=900&q=80',
+              'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=70',
+              'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=70',
+              'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&q=70'
+            ],
+            desc: 'A stylish loft apartment in the heart of the harbour district. Walk to restaurants, the fish fry, and the water taxi. Harbour Loft is a favourite for weekend stays.',
+            desc2: 'Exposed brick, high ceilings, and a small balcony overlooking the marina. Compact but thoughtfully designed for two.'
+          },
+          {
+            id: 'sunset-cottage',
+            name: 'Sunset Cottage',
+            location: 'Love Beach',
+            type: 'cottage',
+            price: 210,
+            bedrooms: 2,
+            bathrooms: 1,
+            guests: 3,
+            image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900&q=80',
+            gallery: [
+              'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900&q=80',
+              'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=400&q=70',
+              'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=70',
+              'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&q=70'
+            ],
+            desc: 'A two-bedroom cottage a stone\'s throw from Love Beach. Sunset Cottage has a private garden, outdoor dining area, and is a five-minute walk to the sand.',
+            desc2: 'Simple, clean, and quiet — the kind of place you come back to year after year. Weekly discounts available on request.'
+          }
+        ];
+      
+      /* ---------- STATE ---------- */
+        let currentProperty = null;
+      
+      /* ---------- NAVIGATION ---------- */
+        function showView(name) {
+          document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+          const target = document.getElementById('view-' + name);
+          if (target) {
+            target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          }
+        }
+      
+      function goHome() {
+        showView('portfolio');
+      }
+      
+      function scrollToPortfolio() {
+        const el = document.getElementById('portfolioSection');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+      
+      /* ---------- RENDER PORTFOLIO ---------- */
+        function renderPortfolio(filter = 'all') {
+          const grid = document.getElementById('propertyGrid');
+          grid.innerHTML = '';
+          const list = filter === 'all'
+          ? properties
+          : properties.filter(p => p.type === filter);
+          
+          list.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'property-card';
+            card.onclick = () => openProperty(p.id);
+            card.innerHTML = `
+            <div class="property-img-wrap">
+              <img class="property-img" src="${p.image}" alt="${p.name}" loading="lazy">
+                </div>
+                <div class="property-body">
+                  <div class="property-loc">${p.location}</div>
+                    <div class="property-name">${p.name}</div>
+                      <div class="property-meta">
+                        <span>${p.bedrooms} bd · ${p.bathrooms} ba · ${p.guests} guests</span>
+                        <span class="property-price">$${p.price}/nt</span>
+                          </div>
+                          </div>
+                          `;
+                        grid.appendChild(card);
+          });
+        }
+      
+      /* ---------- FILTERS ---------- */
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderPortfolio(btn.dataset.filter);
+          });
+        });
+      
+      /* ---------- OPEN PROPERTY DETAIL ---------- */
+        function openProperty(id) {
+          const p = properties.find(x => x.id === id);
+          if (!p) return;
+          currentProperty = p;
+          
+          document.getElementById('crumbName').textContent = p.name;
+          document.getElementById('detailName').textContent = p.name;
+          document.getElementById('detailPrice').textContent = '$' + p.price;
+          document.getElementById('detailDesc').textContent = p.desc;
+          document.getElementById('detailDesc2').textContent = p.desc2;
+          
+          const hero = document.getElementById('detailHero');
+          hero.src = p.gallery[0];
+          hero.alt = p.name;
+          
+          const features = document.getElementById('detailFeatures');
+          features.innerHTML = `
+          <li><span>Location</span><span>${p.location}</span></li>
+            <li><span>Bedrooms</span><span>${p.bedrooms}</span></li>
+            <li><span>Bathrooms</span><span>${p.bathrooms}</span></li>
+            <li><span>Max guests</span><span>${p.guests}</span></li>
+            <li><span>Type</span><span style="text-transform:capitalize;">${p.type}</span></li>
+              `;
+            
+            const thumbs = document.getElementById('detailThumbs');
+            thumbs.innerHTML = '';
+            p.gallery.forEach((src, i) => {
+              const img = document.createElement('img');
+              img.src = src;
+              img.alt = p.name + ' view ' + (i + 1);
+              if (i === 0) img.classList.add('active');
+              img.onclick = () => {
+                hero.src = src;
+                document.querySelectorAll('#detailThumbs img').forEach(t => t.classList.remove('active'));
+                img.classList.add('active');
+              };
+              thumbs.appendChild(img);
+            });
+            
+            showView('detail');
+        }
+      
+      /* ---------- BOOKING FORM ---------- */
+        document.getElementById('bookingForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('bName').value.trim();
+          const email = document.getElementById('bEmail').value.trim();
+          const checkin = document.getElementById('bCheckin').value;
+          const checkout = document.getElementById('bCheckout').value;
+          
+          if (!name || !email || !checkin || !checkout) {
+            alert('Please fill in your name, email, and both dates.');
+            return;
+          }
+          if (new Date(checkout) <= new Date(checkin)) {
+            alert('Check-out must be after check-in.');
+            return;
+          }
+          
+          // Fill confirmation screen
+          document.getElementById('confirmProperty').textContent = currentProperty.name;
+          document.getElementById('confirmCheckin').textContent = formatDate(checkin);
+          document.getElementById('confirmCheckout').textContent = formatDate(checkout);
+          document.getElementById('confirmGuests').textContent = document.getElementById('bGuests').value;
+          document.getElementById('confirmName').textContent = name;
+          
+          showView('confirmation');
+        });
+      
+      function formatDate(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso + 'T00:00:00');
+        return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+      
+      /* ---------- SYNC SUMMARY WHEN ENTERING BOOKING VIEW ---------- */
+        const originalShowView = showView;
+      showView = function (name) {
+        if (name === 'booking' && currentProperty) {
+          document.getElementById('summaryProperty').textContent = currentProperty.name;
+          document.getElementById('summaryRate').textContent = '$' + currentProperty.price + ' / night';
+        }
+        originalShowView(name);
+      };
+      
+      /* ---------- INIT ---------- */
+        renderPortfolio();
+      </script>
+        
+        </body>
+        </html>
