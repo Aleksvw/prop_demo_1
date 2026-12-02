@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coastal Key Management · Tier Demos</title>
+    <title>Coastal Key Management · Website Proposal</title>
     <style>
         /* ---------- RESET & BASE ---------- */
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -32,6 +32,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            padding-bottom: 44px; /* space for sticky footer */
         }
 
         .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
@@ -317,19 +318,58 @@
             color: var(--black);
         }
 
-        /* ---------- ABOUT / EXPLAINER ---------- */
-        .explainer { border-bottom: 1px solid var(--black); }
-        .explainer-grid {
+        /* ---------- ONGOING SERVICES ---------- */
+        .ongoing { border-bottom: 1px solid var(--black); }
+        .ongoing-grid {
             display: grid;
             grid-template-columns: 1fr 1.2fr;
             gap: 3.5rem;
             align-items: start;
         }
-        .explainer-list {
-            list-style: none;
-            margin-top: 1.5rem;
+        .ongoing-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
         }
-        .explainer-list li {
+        .ongoing-card {
+            background: var(--gray-100);
+            border: 1px solid var(--gray-300);
+            padding: 1.25rem 1.4rem;
+            position: relative;
+        }
+        .ongoing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--turquoise);
+        }
+        .ongoing-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+        .ongoing-card p {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* ---------- NOTES ---------- */
+        .notes { border-bottom: 1px solid var(--black); }
+        .notes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 3.5rem;
+            align-items: start;
+        }
+        .notes-list {
+            list-style: none;
+            margin-top: 0;
+        }
+        .notes-list li {
             padding: 0.8rem 0;
             border-bottom: 1px solid var(--gray-200);
             font-size: 0.9rem;
@@ -337,8 +377,8 @@
             gap: 0.9rem;
             align-items: flex-start;
         }
-        .explainer-list li:last-child { border-bottom: none; }
-        .explainer-num {
+        .notes-list li:last-child { border-bottom: none; }
+        .notes-num {
             width: 24px;
             height: 24px;
             background: var(--yellow);
@@ -377,10 +417,46 @@
             gap: 0.5rem;
         }
 
+        /* ---------- STICKY BOTTOM BAR ---------- */
+        .sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 44px;
+            background: var(--white);
+            border-top: 1px solid var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 200;
+        }
+        .sticky-bar .sticky-left {
+            color: var(--gray-500);
+            font-weight: 600;
+        }
+        .sticky-bar .sticky-link {
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid var(--black);
+            padding-bottom: 1px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .sticky-bar .sticky-link:hover {
+            color: var(--turquoise-dark);
+            border-color: var(--turquoise-dark);
+        }
+
         /* ---------- RESPONSIVE ---------- */
         @media (max-width: 900px) {
             .tier-grid { grid-template-columns: 1fr; }
-            .explainer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .ongoing-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .notes-grid { grid-template-columns: 1fr; gap: 2rem; }
             h1 { font-size: 2.4rem; }
             h2 { font-size: 1.8rem; }
             .hero { padding: 3.5rem 0 3rem; }
@@ -388,6 +464,7 @@
         @media (max-width: 650px) {
             .section { padding: 3.5rem 0; }
             .header-meta { display: none; }
+            .sticky-bar { padding: 0 1rem; font-size: 0.65rem; }
         }
     </style>
 </head>
@@ -400,19 +477,19 @@
                 <span class="logo-mark">CK</span>
                 Coastal Key
             </a>
-            <div class="header-meta">Tier Demos · 2026</div>
+            <div class="header-meta">Website Proposal · 2026</div>
         </div>
     </header>
 
     <!-- ================= HERO ================= -->
     <section class="hero">
         <div class="container">
-            <div class="hero-label">Coastal Key Management · Demo Suite</div>
+            <div class="hero-label">Coastal Key Management · Website Proposal</div>
             <h1>Three tiers.<br>One <em>vision</em>.</h1>
-            <p>Interactive demos of the three website tiers proposed for a short-term rental management business. Each demo is a single HTML file with working navigation, forms, and simulated backend — click through to explore.</p>
+            <p>Three options for your new management website — each one built on the same foundation, with features and pricing that scale to fit your portfolio. Explore each package below to see exactly what it would look like in practice.</p>
             <div class="hero-actions">
-                <a href="#tiers" class="btn btn-primary">Explore the Demos</a>
-                <a href="#how" class="btn btn-secondary">How to Read This</a>
+                <a href="#tiers" class="btn btn-primary">View Each Package</a>
+                <a href="#notes" class="btn btn-secondary">About This Proposal</a>
             </div>
         </div>
     </section>
@@ -421,16 +498,16 @@
     <section class="tiers section" id="tiers">
         <div class="container">
             <div class="tiers-header">
-                <span class="section-label accent">Choose a Tier</span>
+                <span class="section-label accent">Choose a Package</span>
                 <h2>Three builds, three price points.</h2>
-                <p>Each tier builds on the one before it. Start with the smallest scope that meets your needs — the demos below show exactly what each one looks and feels like.</p>
+                <p>Each package builds on the one before it. Start with the smallest scope that meets your needs — the previews below show exactly what each one looks and feels like.</p>
             </div>
 
             <div class="tier-grid">
                 <!-- TIER 1 -->
                 <a href="tier1.html" class="tier-card">
                     <div class="tier-top">
-                        <div class="tier-tag">Tier 01</div>
+                        <div class="tier-tag">Package 01</div>
                         <div class="tier-name">Essentials</div>
                         <div class="tier-price">
                             $3,500 – $6,000
@@ -448,14 +525,14 @@
                         </ul>
                     </div>
                     <div class="tier-cta">
-                        <span class="btn">View Essentials Demo →</span>
+                        <span class="btn">View demo for the Essentials package →</span>
                     </div>
                 </a>
 
                 <!-- TIER 2 -->
                 <a href="tier2.html" class="tier-card featured">
                     <div class="tier-top">
-                        <div class="tier-tag">Tier 02</div>
+                        <div class="tier-tag">Package 02</div>
                         <div class="tier-name">Professional</div>
                         <div class="tier-price">
                             $6,000 – $12,000
@@ -473,14 +550,14 @@
                         </ul>
                     </div>
                     <div class="tier-cta">
-                        <span class="btn">View Professional Demo →</span>
+                        <span class="btn">View demo for the Professional package →</span>
                     </div>
                 </a>
 
                 <!-- TIER 3 -->
                 <a href="tier3.html" class="tier-card">
                     <div class="tier-top">
-                        <div class="tier-tag">Tier 03</div>
+                        <div class="tier-tag">Package 03</div>
                         <div class="tier-name">Custom / Growth</div>
                         <div class="tier-price">
                             $15,000 – $30,000+
@@ -498,38 +575,63 @@
                         </ul>
                     </div>
                     <div class="tier-cta">
-                        <span class="btn">View Custom Demo →</span>
+                        <span class="btn">View demo for the Custom package →</span>
                     </div>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- ================= EXPLAINER ================= -->
-    <section class="explainer section" id="how">
-        <div class="container explainer-grid">
+    <!-- ================= ONGOING SERVICES ================= -->
+    <section class="ongoing section" id="ongoing">
+        <div class="container ongoing-grid">
             <div>
-                <span class="section-label yellow">About These Demos</span>
-                <h2>What you're looking at.</h2>
-                <p>These are not finished websites — they are <strong>interactive wireframes</strong>. Every page is a single HTML file with all styles and scripts inline. Navigation, forms, and backend behaviours are simulated in JavaScript so you can click through the experience without any setup.</p>
+                <span class="section-label yellow">Beyond Launch</span>
+                <h2>Ongoing support, available by arrangement.</h2>
+                <p>A website is not a one-time delivery — it's a living part of your business. After launch, we can continue working with you on a monthly or quarterly basis to keep the site performing at its best.</p>
+            </div>
+            <div class="ongoing-list">
+                <div class="ongoing-card">
+                    <h3>Site Upkeep &amp; Administration</h3>
+                    <p>Routine maintenance, updates, content changes, and technical health checks — so your site stays secure, current, and running smoothly without you needing to think about it.</p>
+                </div>
+                <div class="ongoing-card">
+                    <h3>Data Analysis &amp; Reporting</h3>
+                    <p>Regular review of your website and booking performance — traffic, conversion, and booking patterns — with clear, plain-English reports and recommendations for improvement.</p>
+                </div>
+                <div class="ongoing-card">
+                    <h3>Content &amp; Listing Updates</h3>
+                    <p>Seasonal changes to your property listings, new additions to the portfolio, and ongoing copy updates — managed on your behalf as your business grows and evolves.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NOTES ================= -->
+    <section class="notes section" id="notes">
+        <div class="container notes-grid">
+            <div>
+                <span class="section-label yellow">About This Proposal</span>
+                <h2>A few notes before you explore.</h2>
+                <p>These package previews are intended to give you a feel for the finished experience — the layout, the flow, and the kinds of features each package would include for your business.</p>
             </div>
             <div>
-                <ul class="explainer-list">
+                <ul class="notes-list">
                     <li>
-                        <span class="explainer-num">1</span>
-                        <div><strong>Same visual system across all three.</strong> The header, footer, colours, typography, and button styles are consistent — only the features change between tiers.</div>
+                        <span class="notes-num">1</span>
+                        <div><strong>A consistent look and feel across all three.</strong> The header, footer, colours, typography, and overall design language stay the same — only the features and complexity change between packages.</div>
                     </li>
                     <li>
-                        <span class="explainer-num">2</span>
-                        <div><strong>Real interactions, no backend.</strong> Forms submit with a simulated delay. The owner portal in Tier 3 accepts any login and shows a working dashboard, channel toggles, and statements.</div>
+                        <span class="notes-num">2</span>
+                        <div><strong>Fully clickable previews.</strong> Forms can be submitted, the owner portal in the Custom package can be signed into, and channel toggles respond — so you can experience the full flow before committing to anything.</div>
                     </li>
                     <li>
-                        <span class="explainer-num">3</span>
-                        <div><strong>Images are placeholders.</strong> All photography is from Unsplash and is free to use. Final builds would use licensed or client-supplied photography.</div>
+                        <span class="notes-num">3</span>
+                        <div><strong>Photography is representative.</strong> The images shown in the previews are placeholders for illustration. The finished site would use licensed or client-supplied photography of your properties.</div>
                     </li>
                     <li>
-                        <span class="explainer-num">4</span>
-                        <div><strong>Pricing is indicative.</strong> The ranges shown are starting points — the final scope and price are confirmed after a discovery call.</div>
+                        <span class="notes-num">4</span>
+                        <div><strong>Pricing is indicative.</strong> The ranges shown are starting points. Final scope and price are confirmed after a short discovery conversation, based on your property count, booking needs, and any integrations required.</div>
                     </li>
                 </ul>
             </div>
@@ -542,7 +644,7 @@
             <div class="footer-grid">
                 <div>
                     <div class="footer-brand">Aleks Vanderpool‑Wallace</div>
-                    <p style="font-size:0.8rem; max-width:32ch;">Independent website design &amp; development · short-term rental management demo suite.</p>
+                    <p style="font-size:0.8rem; max-width:32ch;">Independent website design &amp; development · proposal prepared for Coastal Key Management.</p>
                 </div>
                 <div style="font-size:0.8rem; line-height:1.8;">
                     <strong style="display:block; text-transform:uppercase; letter-spacing:1px; font-size:0.7rem; margin-bottom:0.4rem;">Contact</strong>
@@ -550,11 +652,17 @@
                 </div>
             </div>
             <div class="footer-note">
-                <span>© 2026 Aleks Vanderpool‑Wallace. Demo suite for Coastal Key Management.</span>
-                <span>All images via Unsplash · Free to use</span>
+                <span>© 2026 Aleks Vanderpool‑Wallace. Prepared for Coastal Key Management.</span>
+                <span>Proposal ref. CK-2026-12</span>
             </div>
         </div>
     </footer>
+
+    <!-- ================= STICKY BOTTOM BAR ================= -->
+    <div class="sticky-bar">
+        <span class="sticky-left">Coastal Key Management · Website Proposal</span>
+        <a href="#tiers" class="sticky-link">View Packages ↑</a>
+    </div>
 
 </body>
 </html>
