@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coastal Key Management · Custom / Growth Demo</title>
+    <style>
+        /* ---------- RESET & BASE (inherited from Tiers 1 & 2) ---------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --black: #000;
+            --white: #fff;
+            --gray-100: #f7f7f7;
+            --gray-200: #eee;
+            --gray-300: #ddd;
+            --gray-500: #666;
+            --gray-700: #333;
+            --yellow: #f5c842;
+            --turquoise: #3fbfb0;
+            --turquoise-dark: #2a9d8f;
+            --red: #d64545;
+            --green: #2e9e5b;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--white);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: var(--black);
+            font-size: 16px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        .section { padding: 5rem 0; }
+        .section-tight { padding: 3.5rem 0; }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding: 0.35rem 0.8rem;
+            border: 1px solid var(--black);
+        }
+        .section-label.accent { border-color: var(--turquoise); color: var(--turquoise-dark); }
+        .section-label.yellow { border-color: var(--yellow); background: var(--yellow); }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.5rem; }
+        p { color: var(--gray-700); max-width: 60ch; }
+
+        /* ---------- HEADER / NAV ---------- */
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--black);
+            z-index: 100;
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: -0.3px;
+            text-decoration: none;
+            color: var(--black);
+            cursor: pointer;
+        }
+        .logo-mark {
+            width: 28px;
+            height: 28px;
+            background: var(--yellow);
+            border: 2px solid var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            padding-bottom: 0.25rem;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+            cursor: pointer;
+        }
+        .nav-links a:hover { border-bottom-color: var(--turquoise); }
+        .nav-cta {
+            background: var(--black);
+            color: var(--white) !important;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid var(--black);
+            border-bottom: 2px solid transparent !important;
+        }
+        .nav-cta:hover { background: var(--turquoise); border-color: var(--turquoise); }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.8rem 0.35rem 0.35rem;
+            border: 1px solid var(--black);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .user-chip img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* ---------- BUTTONS ---------- */
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 1.8rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--black);
+            transition: all 0.2s;
+            cursor: pointer;
+            background: transparent;
+            color: var(--black);
+            font-family: inherit;
+        }
+        .btn-primary { background: var(--black); color: var(--white); }
+        .btn-primary:hover {
+            background: var(--turquoise);
+            border-color: var(--turquoise);
+            color: var(--black);
+        }
+        .btn-secondary:hover { background: var(--gray-100); }
+        .btn-sm { padding: 0.55rem 1.1rem; font-size: 0.68rem; }
+        .btn-danger { border-color: var(--red); color: var(--red); }
+        .btn-danger:hover { background: var(--red); color: var(--white); }
+        .btn-turquoise { background: var(--turquoise); border-color: var(--turquoise); color: var(--black); }
+        .btn-turquoise:hover { background: var(--turquoise-dark); border-color: var(--turquoise-dark); color: var(--white); }
+
+        /* ---------- VIEW SYSTEM ---------- */
+        .view { display: none; }
+        .view.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ---------- PUBLIC HERO ---------- */
+        .hero { padding: 4rem 0 4rem; border-bottom: 1px solid var(--black); }
+        .hero-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            padding: 0.35rem 0.8rem;
+            background: var(--yellow);
+            border: 1px solid var(--black);
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 500;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            max-width: 20ch;
+        }
+        .hero h1 em { font-style: normal; border-bottom: 4px solid var(--turquoise); }
+        .hero p { font-size: 1.05rem; margin-bottom: 2rem; }
+        .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        /* ---------- FEATURE SECTION (public) ---------- */
+        .features { background: var(--gray-100); border-bottom: 1px solid var(--black); }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+        .feature-card {
+            background: var(--white);
+            border: 1px solid var(--black);
+            padding: 1.75rem 1.5rem;
+            position: relative;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 48px;
+            height: 3px;
+            background: var(--turquoise);
+        }
+        .feature-card p { font-size: 0.88rem; }
+
+        /* ---------- LOGIN VIEW ---------- */
+        .login-wrap {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+        .login-card {
+            border: 1px solid var(--black);
+            padding: 2.25rem 2rem;
+        }
+        .login-card h2 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+        .login-card p { font-size: 0.85rem; margin-bottom: 1.75rem; }
+        .form-group { display: flex; flex-direction: column; margin-bottom: 1rem; }
+        .form-group label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.75rem;
+            background: var(--white);
+            border: 1px solid var(--gray-300);
+            color: var(--black);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: var(--turquoise); }
+        .login-card .btn { width: 100%; text-align: center; margin-top: 0.5rem; }
+        .login-hint {
+            font-size: 0.72rem;
+            color: var(--gray-500);
+            text-align: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-200);
+        }
+        .login-hint strong { color: var(--turquoise-dark); }
+
+        /* ---------- DASHBOARD LAYOUT ---------- */
+        .dash-shell {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            min-height: calc(100vh - 64px);
+        }
+        .dash-sidebar {
+            background: var(--black);
+            color: var(--white);
+            padding: 1.75rem 1.25rem;
+            border-right: 1px solid var(--black);
+        }
+        .dash-sidebar .side-label {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gray-500);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        .dash-nav { list-style: none; margin-bottom: 2rem; }
+        .dash-nav li {
+            padding: 0.65rem 0.75rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-left: 2px solid transparent;
+            transition: all 0.15s;
+            color: var(--gray-300);
+        }
+        .dash-nav li:hover { color: var(--white); background: rgba(255,255,255,0.05); }
+        .dash-nav li.active {
+            color: var(--white);
+            border-left-color: var(--turquoise);
+            background: rgba(63,191,176,0.12);
+        }
+        .dash-sidebar .btn-logout {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: 1px solid var(--gray-700);
+            color: var(--gray-300);
+            padding: 0.6rem 0.75rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+        }
+        .dash-sidebar .btn-logout:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .dash-main { padding: 2rem 2.5rem; background: var(--gray-100); }
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .dash-header h1 {
+            font-size: 1.7rem;
+            font-weight: 500;
+            letter-spacing: -0.4px;
+            margin-bottom: 0.25rem;
+        }
+        .dash-header p { font-size: 0.85rem; color: var(--gray-500); }
+
+        /* ---------- STAT CARDS ---------- */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--black);
+            padding: 1.1rem 1.2rem;
+            position: relative;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--turquoise);
+        }
+        .stat-card .stat-label {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-500);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .stat-card .stat-value {
+            font-size: 1.6rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+        .stat-card .stat-trend {
+            font-size: 0.7rem;
+            margin-top: 0.35rem;
+            font-weight: 600;
+        }
+        .stat-trend.up { color: var(--green); }
+        .stat-trend.down { color: var(--red); }
+
+        /* ---------- PANELS ---------- */
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--black);
+            margin-bottom: 1.5rem;
+        }
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--black);
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .panel-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        .panel-body { padding: 1.25rem; }
+
+        /* ---------- PROPERTY ROWS ---------- */
+        .prop-row {
+            display: grid;
+            grid-template-columns: 56px 1.5fr 1fr 1fr 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 0.85rem;
+        }
+        .prop-row:last-child { border-bottom: none; }
+        .prop-thumb {
+            width: 56px;
+            height: 42px;
+            object-fit: cover;
+            border: 1px solid var(--gray-300);
+        }
+        .prop-name { font-weight: 600; }
+        .prop-sub { font-size: 0.72rem; color: var(--gray-500); }
+        .prop-col-label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-500);
+            display: block;
+            margin-bottom: 0.15rem;
+        }
+        .status-pill {
+            display: inline-block;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            padding: 0.25rem 0.55rem;
+            border: 1px solid;
+        }
+        .status-pill.active { color: var(--green); border-color: var(--green); background: rgba(46,158,91,0.08); }
+        .status-pill.pending { color: #b8860b; border-color: #b8860b; background: rgba(184,134,11,0.08); }
+        .status-pill.offline { color: var(--gray-500); border-color: var(--gray-300); background: var(--gray-100); }
+
+        /* ---------- CHANNEL SYNC ---------- */
+        .channel-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .channel-card {
+            border: 1px solid var(--gray-300);
+            padding: 1rem 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            background: var(--gray-100);
+        }
+        .channel-name { font-weight: 600; font-size: 0.9rem; }
+        .channel-sub { font-size: 0.72rem; color: var(--gray-500); margin-top: 0.15rem; }
+        .toggle {
+            width: 40px;
+            height: 22px;
+            background: var(--gray-300);
+            border-radius: 11px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: none;
+            flex-shrink: 0;
+        }
+        .toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            background: var(--white);
+            border-radius: 50%;
+            transition: transform 0.2s;
+        }
+        .toggle.on { background: var(--turquoise); }
+        .toggle.on::after { transform: translateX(18px); }
+
+        .sync-status {
+            font-size: 0.7rem;
+            color: var(--green);
+            font-weight: 600;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .sync-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* ---------- STATEMENTS ---------- */
+        .statement-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        .statement-table th {
+            text-align: left;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-500);
+            font-weight: 600;
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1.5px solid var(--black);
+        }
+        .statement-table th:last-child,
+        .statement-table td:last-child { text-align: right; }
+        .statement-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .statement-table tr:last-child td { border-bottom: none; }
+        .statement-table .total-row td {
+            font-weight: 600;
+            border-top: 1.5px solid var(--black);
+            border-bottom: none;
+            padding-top: 0.9rem;
+            font-size: 0.95rem;
+        }
+        .stmt-positive { color: var(--green); font-weight: 600; }
+        .stmt-negative { color: var(--red); font-weight: 600; }
+
+        /* ---------- MAINTENANCE / ACTIVITY ---------- */
+        .activity-list { list-style: none; }
+        .activity-list li {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed var(--gray-200);
+            font-size: 0.82rem;
+            align-items: flex-start;
+        }
+        .activity-list li:last-child { border-bottom: none; }
+        .activity-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--turquoise);
+            flex-shrink: 0;
+            margin-top: 0.45rem;
+        }
+        .activity-time { color: var(--gray-500); font-size: 0.7rem; margin-top: 0.2rem; }
+
+        /* ---------- BREADCRUMB ---------- */
+        .breadcrumb {
+            padding: 1rem 0 0;
+            font-size: 0.72rem;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .breadcrumb span { color: var(--black); font-weight: 600; }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            padding: 3rem 0 2rem;
+            border-top: 1px solid var(--black);
+            background: var(--white);
+        }
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .footer-brand { font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
+        .footer-note {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .demo-badge {
+            display: inline-block;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            border: 1px solid var(--turquoise);
+            color: var(--turquoise-dark);
+            margin-left: 0.5rem;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 900px) {
+            .dash-shell { grid-template-columns: 1fr; }
+            .dash-sidebar { padding: 1rem; border-right: none; border-bottom: 1px solid var(--black); }
+            .dash-nav { display: flex; gap: 0.5rem; overflow-x: auto; margin-bottom: 1rem; }
+            .dash-nav li { white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; }
+            .dash-nav li.active { border-left: none; border-bottom-color: var(--turquoise); }
+            .dash-main { padding: 1.5rem 1.25rem; }
+            .stat-grid { grid-template-columns: repeat(2, 1fr); }
+            .prop-row { grid-template-columns: 56px 1fr auto; gap: 0.75rem; }
+            .prop-row > div:nth-child(3),
+            .prop-row > div:nth-child(4),
+            .prop-row > div:nth-child(5) { display: none; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .channel-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 650px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .section { padding: 3.5rem 0; }
+            h2 { font-size: 1.8rem; }
+            .stat-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+        <div class="container nav-inner">
+            <a class="logo" onclick="goPublic()">
+                <span class="logo-mark">CK</span>
+                Coastal Key
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <!-- Rendered by JS based on login state -->
+            </ul>
+        </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 1: PUBLIC LANDING                                        -->
+    <!-- ============================================================ -->
+    <div class="view active" id="view-public">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-label">Owner Portal · Custom / Growth</div>
+                <h1>Your portfolio, <em>at a glance</em>.</h1>
+                <p>Everything you need to manage your short-term rental portfolio — live availability, channel sync, statements, and maintenance — in one dashboard.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" onclick="showView('login')">Owner Login</a>
+                    <a class="btn btn-secondary" onclick="scrollToFeatures()">See What's Inside</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features section" id="featuresSection">
+            <div class="container">
+                <span class="section-label accent">Built for Owners</span>
+                <h2>Full visibility. Zero guesswork.</h2>
+                <p>The owner portal gives you live access to the numbers that matter — without needing to chase your property manager.</p>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Live Dashboard</h3>
+                        <p>Occupancy, revenue, and upcoming bookings across your entire portfolio — updated in real time.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Channel Sync</h3>
+                        <p>Your listings stay in sync across Airbnb, VRBO, and Booking.com. No double bookings, no manual updates.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Owner Statements</h3>
+                        <p>Monthly statements with a full breakdown of income, expenses, and net payout — downloadable as PDF.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 2: LOGIN                                                 -->
+    <!-- ============================================================ -->
+    <div class="view" id="view-login">
+        <div class="container">
+            <div class="login-wrap">
+                <div class="login-card">
+                    <span class="section-label accent">Owner Access</span>
+                    <h2>Welcome back.</h2>
+                    <p>Sign in to your owner portal to view your portfolio, statements, and channel sync status.</p>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" placeholder="owner@example.com" value="owner@coastalkey.example">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" placeholder="••••••••" value="demo1234">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Sign In</button>
+                    </form>
+                    <div class="login-hint">
+                        Demo mode — any email and password will work.<br>
+                        <strong>Just click Sign In to continue.</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 3: DASHBOARD                                             -->
+    <!-- ============================================================ -->
+    <div class="view" id="view-dashboard">
+        <div class="dash-shell">
+            <!-- Sidebar -->
+            <aside class="dash-sidebar">
+                <div class="side-label">Portfolio</div>
+                <ul class="dash-nav" id="dashNav">
+                    <li class="active" data-panel="overview">Overview</li>
+                    <li data-panel="properties">Properties</li>
+                    <li data-panel="channels">Channel Sync</li>
+                    <li data-panel="statements">Statements</li>
+                    <li data-panel="activity">Activity</li>
+                </ul>
+                <button class="btn-logout" onclick="logout()">Sign Out</button>
+            </aside>
+
+            <!-- Main content -->
+            <main class="dash-main" id="dashMain">
+                <!-- Rendered by JS -->
+            </main>
+        </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">Coastal Key Management</div>
+                    <p style="font-size:0.8rem; max-width:32ch;">Short-term rental management for property owners who value peace of mind.</p>
+                </div>
+                <div style="font-size:0.8rem; line-height:1.8;">
+                    <strong style="display:block; text-transform:uppercase; letter-spacing:1px; font-size:0.7rem; margin-bottom:0.4rem;">Contact</strong>
+                    hello@coastalkey.example<br>
+                    +1 (242) 000-0000
+                </div>
+            </div>
+            <div class="footer-note">
+                <span>© 2026 Coastal Key Management. All rights reserved.</span>
+                <span>Demo website <span class="demo-badge">Tier 3 · Custom / Growth</span></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= APP LOGIC ================= -->
+    <script>
+        /* ---------- DATA ---------- */
+        const owner = {
+            name: 'Jordan Ellis',
+            email: 'owner@coastalkey.example',
+            avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80'
+        };
+
+        const portfolio = [
+            {
+                id: 'coral-villa',
+                name: 'Coral Villa',
+                location: 'Cable Beach',
+                image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=120&q=70',
+                status: 'active',
+                adr: 420,
+                occupancy: 84,
+                bookings: 6,
+                revenue: 9820
+            },
+            {
+                id: 'blue-horizon',
+                name: 'Blue Horizon Apartment',
+                location: 'Paradise Island',
+                image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=120&q=70',
+                status: 'active',
+                adr: 275,
+                occupancy: 71,
+                bookings: 4,
+                revenue: 5940
+            },
+            {
+                id: 'palm-cottage',
+                name: 'Palm Cottage',
+                location: 'Governor\'s Harbour',
+                image: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=120&q=70',
+                status: 'active',
+                adr: 195,
+                occupancy: 62,
+                bookings: 3,
+                revenue: 3210
+            },
+            {
+                id: 'seabreeze',
+                name: 'Seabreeze Villa',
+                location: 'Lyford Cay',
+                image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=120&q=70',
+                status: 'active',
+                adr: 580,
+                occupancy: 91,
+                bookings: 7,
+                revenue: 14620
+            },
+            {
+                id: 'harbour-loft',
+                name: 'Harbour Loft',
+                location: 'Nassau Harbour',
+                image: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=120&q=70',
+                status: 'pending',
+                adr: 240,
+                occupancy: 48,
+                bookings: 2,
+                revenue: 1980
+            },
+            {
+                id: 'sunset-cottage',
+                name: 'Sunset Cottage',
+                location: 'Love Beach',
+                image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=120&q=70',
+                status: 'offline',
+                adr: 210,
+                occupancy: 0,
+                bookings: 0,
+                revenue: 0
+            }
+        ];
+
+        const channels = [
+            { name: 'Airbnb', sub: 'Connected · syncing every 5 min', on: true },
+            { name: 'VRBO', sub: 'Connected · syncing every 5 min', on: true },
+            { name: 'Booking.com', sub: 'Connected · syncing every 15 min', on: true },
+            { name: 'Direct Website', sub: 'Connected · syncing in real time', on: true },
+            { name: 'Expedia', sub: 'Not connected', on: false },
+            { name: 'TripAdvisor', sub: 'Not connected', on: false }
+        ];
+
+        const statementRows = [
+            { label: 'Gross rental income', value: 35570, positive: true },
+            { label: 'Cleaning fees collected', value: 4260, positive: true },
+            { label: 'Platform commissions', value: -4820, positive: false },
+            { label: 'Cleaning & turnover costs', value: -3110, positive: false },
+            { label: 'Maintenance & repairs', value: -1640, positive: false },
+            { label: 'Management fee (18%)', value: -7170, positive: false },
+            { label: 'Supplies & restocking', value: -540, positive: false }
+        ];
+
+        const activity = [
+            { text: 'Seabreeze Villa — new 5-night booking confirmed via Airbnb', time: '12 minutes ago' },
+            { text: 'Coral Villa — cleaning completed, property ready for next guest', time: '1 hour ago' },
+            { text: 'Harbour Loft — listing photos updated on VRBO', time: '3 hours ago' },
+            { text: 'Palm Cottage — guest checked out, review request sent', time: '5 hours ago' },
+            { text: 'Blue Horizon — pricing updated for next month (+8%)', time: 'Yesterday' },
+            { text: 'Sunset Cottage — listing paused pending owner approval', time: '2 days ago' },
+            { text: 'Seabreeze Villa — maintenance ticket closed (AC filter replaced)', time: '3 days ago' }
+        ];
+
+        /* ---------- STATE ---------- */
+        let loggedIn = false;
+        let currentPanel = 'overview';
+
+        /* ---------- NAV ---------- */
+        function renderNav() {
+            const nav = document.getElementById('navLinks');
+            if (loggedIn) {
+                nav.innerHTML = `
+                    <li><a onclick="goDashboard()">Dashboard</a></li>
+                    <li><a onclick="showPanel('statements')">Statements</a></li>
+                    <li>
+                        <div class="user-chip" onclick="goDashboard()">
+                            <img src="${owner.avatar}" alt="${owner.name}">
+                            ${owner.name.split(' ')[0]}
+                        </div>
+                    </li>
+                `;
+            } else {
+                nav.innerHTML = `
+                    <li><a onclick="showView('public')">Home</a></li>
+                    <li><a onclick="showView('public')">Features</a></li>
+                    <li><a onclick="showView('login')" class="nav-cta">Owner Login</a></li>
+                `;
+            }
+        }
+
+        /* ---------- VIEW SWITCHING ---------- */
+        function showView(name) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            const target = document.getElementById('view-' + name);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
+        }
+
+        function goPublic() {
+            if (loggedIn) {
+                goDashboard();
+            } else {
+                showView('public');
+            }
+        }
+
+        function goDashboard() {
+            if (!loggedIn) {
+                showView('login');
+                return;
+            }
+            showView('dashboard');
+            showPanel(currentPanel);
+        }
+
+        function scrollToFeatures() {
+            const el = document.getElementById('featuresSection');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /* ---------- LOGIN ---------- */
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            if (!email) {
+                alert('Please enter your email address.');
+                return;
+            }
+            loggedIn = true;
+            renderNav();
+            showView('dashboard');
+            showPanel('overview');
+        });
+
+        function logout() {
+            loggedIn = false;
+            currentPanel = 'overview';
+            renderNav();
+            showView('public');
+        }
+
+        /* ---------- DASHBOARD PANEL NAV ---------- */
+        document.querySelectorAll('#dashNav li').forEach(li => {
+            li.addEventListener('click', () => {
+                document.querySelectorAll('#dashNav li').forEach(x => x.classList.remove('active'));
+                li.classList.add('active');
+                currentPanel = li.dataset.panel;
+                showPanel(currentPanel);
+            });
+        });
+
+        function showPanel(name) {
+            if (!loggedIn) return;
+            currentPanel = name;
+            // Sync sidebar active state
+            document.querySelectorAll('#dashNav li').forEach(li => {
+                li.classList.toggle('active', li.dataset.panel === name);
+            });
+            const main = document.getElementById('dashMain');
+            if (name === 'overview') main.innerHTML = renderOverview();
+            if (name === 'properties') main.innerHTML = renderProperties();
+            if (name === 'channels') main.innerHTML = renderChannels();
+            if (name === 'statements') main.innerHTML = renderStatements();
+            if (name === 'activity') main.innerHTML = renderActivity();
+            bindPanelEvents();
+        }
+
+        /* ---------- PANEL RENDERERS ---------- */
+        function renderOverview() {
+            const totalRevenue = portfolio.reduce((s, p) => s + p.revenue, 0);
+            const totalBookings = portfolio.reduce((s, p) => s + p.bookings, 0);
+            const avgOcc = Math.round(portfolio.reduce((s, p) => s + p.occupancy, 0) / portfolio.length);
+            const activeProps = portfolio.filter(p => p.status === 'active').length;
+
+            return `
+                <div class="dash-header">
+                    <div>
+                        <h1>Good morning, ${owner.name.split(' ')[0]}.</h1>
+                        <p>Here's how your portfolio is performing this month.</p>
+                    </div>
+                    <button class="btn btn-sm btn-turquoise" onclick="showPanel('statements')">View Statements</button>
+                </div>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Monthly Revenue</div>
+                        <div class="stat-value">$${totalRevenue.toLocaleString()}</div>
+                        <div class="stat-trend up">▲ 12.4% vs last month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Bookings</div>
+                        <div class="stat-value">${totalBookings}</div>
+                        <div class="stat-trend up">▲ 3 vs last month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Avg. Occupancy</div>
+                        <div class="stat-value">${avgOcc}%</div>
+                        <div class="stat-trend up">▲ 5 pts vs last month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Active Properties</div>
+                        <div class="stat-value">${activeProps} / ${portfolio.length}</div>
+                        <div class="stat-trend" style="color:var(--gray-500);">1 pending · 1 offline</div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <div class="panel-title">Portfolio Snapshot</div>
+                        <button class="btn btn-sm btn-secondary" onclick="showPanel('properties')">Manage Properties</button>
+                    </div>
+                    <div class="panel-body">
+                        ${portfolio.map(p => `
+                            <div class="prop-row">
+                                <img class="prop-thumb" src="${p.image}" alt="${p.name}">
+                                <div>
+                                    <div class="prop-name">${p.name}</div>
+                                    <div class="prop-sub">${p.location}</div>
+                                </div>
+                                <div>
+                                    <span class="prop-col-label">ADR</span>
+                                    $${p.adr}
+                                </div>
+                                <div>
+                                    <span class="prop-col-label">Occupancy</span>
+                                    ${p.occupancy}%
+                                </div>
+                                <div>
+                                    <span class="prop-col-label">Revenue</span>
+                                    $${p.revenue.toLocaleString()}
+                                </div>
+                                <div>
+                                    <span class="status-pill ${p.status}">${p.status}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <div class="panel-title">Channel Sync Status</div>
+                        <button class="btn btn-sm btn-secondary" onclick="showPanel('channels')">Manage Channels</button>
+                    </div>
+                    <div class="panel-body">
+                        <div class="sync-status" style="margin-bottom:1rem;">
+                            <span class="sync-dot"></span> All connected channels are in sync · Last checked just now
+                        </div>
+                        <div class="channel-grid">
+                            ${channels.filter(c => c.on).map(c => `
+                                <div class="channel-card">
+                                    <div>
+                                        <div class="channel-name">${c.name}</div>
+                                        <div class="channel-sub">${c.sub}</div>
+                                    </div>
+                                    <span class="status-pill active">Synced</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProperties() {
+            return `
+                <div class="dash-header">
+                    <div>
+                        <h1>Properties</h1>
+                        <p>Manage your portfolio, listings, and availability.</p>
+                    </div>
+                    <button class="btn btn-sm btn-turquoise" onclick="alert('Demo only — this would open the add-property flow.')">+ Add Property</button>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div class="panel-title">All Properties (${portfolio.length})</div>
+                    </div>
+                    <div class="panel-body">
+                        ${portfolio.map(p => `
+                            <div class="prop-row">
+                                <img class="prop-thumb" src="${p.image}" alt="${p.name}">
+                                <div>
+                                    <div class="prop-name">${p.name}</div>
+                                    <div class="prop-sub">${p.location}</div>
+                                </div>
+                                <div>
+                                    <span class="prop-col-label">ADR</span>
+                                    $${p.adr}
+                                </div>
+                                <div>
+                                    <span class="prop-col-label">Occupancy</span>
+                                    ${p.occupancy}%
+                                </div>
+                                <div>
+                                    <span class="prop-col-label">Bookings</span>
+                                    ${p.bookings}
+                                </div>
+                                <div>
+                                    <span class="status-pill ${p.status}">${p.status}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderChannels() {
+            return `
+                <div class="dash-header">
+                    <div>
+                        <h1>Channel Sync</h1>
+                        <p>Control where your properties are listed and how availability is synced.</p>
+                    </div>
+                    <button class="btn btn-sm btn-turquoise" onclick="syncAll()">Sync All Now</button>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div class="panel-title">Connected Channels</div>
+                        <div class="sync-status"><span class="sync-dot"></span> Auto-sync active</div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="channel-grid">
+                            ${channels.map((c, i) => `
+                                <div class="channel-card">
+                                    <div>
+                                        <div class="channel-name">${c.name}</div>
+                                        <div class="channel-sub">${c.sub}</div>
+                                    </div>
+                                    <button class="toggle ${c.on ? 'on' : ''}" data-channel="${i}" aria-label="Toggle ${c.name}"></button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div class="panel-title">Sync Activity</div>
+                    </div>
+                    <div class="panel-body">
+                        <ul class="activity-list">
+                            <li><span class="activity-dot"></span><div>Availability pushed to Airbnb, VRBO, Booking.com<div class="activity-time">Just now</div></div></li>
+                            <li><span class="activity-dot"></span><div>Rate update synced to Airbnb (Seabreeze Villa, +8%)<div class="activity-time">12 minutes ago</div></div></li>
+                            <li><span class="activity-dot"></span><div>New booking received from VRBO (Coral Villa, 4 nights)<div class="activity-time">1 hour ago</div></div></li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStatements() {
+            const gross = statementRows.filter(r => r.positive).reduce((s, r) => s + r.value, 0);
+            const deductions = statementRows.filter(r => !r.positive).reduce((s, r) => s + r.value, 0);
+            const net = gross + deductions;
+
+            return `
+                <div class="dash-header">
+                    <div>
+                        <h1>Owner Statements</h1>
+                        <p>Monthly statement for November 2026 · generated 1 December</p>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="alert('Demo only — this would download the statement as a PDF.')">Download PDF</button>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div class="panel-title">November 2026 · All Properties</div>
+                        <span class="status-pill active">Paid</span>
+                    </div>
+                    <div class="panel-body">
+                        <table class="statement-table">
+                            <thead>
+                                <tr><th>Line Item</th><th>Amount</th></tr>
+                            </thead>
+                            <tbody>
+                                ${statementRows.map(r => `
+                                    <tr>
+                                        <td>${r.label}</td>
+                                        <td class="${r.positive ? 'stmt-positive' : 'stmt-negative'}">
+                                            ${r.positive ? '+' : '−'}$${Math.abs(r.value).toLocaleString()}
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                                <tr class="total-row">
+                                    <td>Net payout to owner</td>
+                                    <td>$${net.toLocaleString()}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div class="panel-title">Statement History</div>
+                    </div>
+                    <div class="panel-body">
+                        <table class="statement-table">
+                            <thead>
+                                <tr><th>Period</th><th>Status</th><th>Net Payout</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>November 2026</td><td><span class="status-pill active">Paid</span></td><td>$22,550</td></tr>
+                                <tr><td>October 2026</td><td><span class="status-pill active">Paid</span></td><td>$20,140</td></tr>
+                                <tr><td>September 2026</td><td><span class="status-pill active">Paid</span></td><td>$17,890</td></tr>
+                                <tr><td>August 2026</td><td><span class="status-pill active">Paid</span></td><td>$19,320</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderActivity() {
+            return `
+                <div class="dash-header">
+                    <div>
+                        <h1>Activity</h1>
+                        <p>Recent updates across your portfolio.</p>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div class="panel-title">Recent Activity</div>
+                    </div>
+                    <div class="panel-body">
+                        <ul class="activity-list">
+                            ${activity.map(a => `
+                                <li>
+                                    <span class="activity-dot"></span>
+                                    <div>${a.text}<div class="activity-time">${a.time}</div></div>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* ---------- PANEL EVENT BINDING ---------- */
+        function bindPanelEvents() {
+            // Channel toggles
+            document.querySelectorAll('.toggle').forEach(t => {
+                t.addEventListener('click', function () {
+                    const idx = parseInt(this.dataset.channel);
+                    channels[idx].on = !channels[idx].on;
+                    this.classList.toggle('on');
+                    // Update subtitle
+                    const card = this.closest('.channel-card');
+                    const sub = card.querySelector('.channel-sub');
+                    sub.textContent = channels[idx].on
+                        ? 'Connected · syncing every 5 min'
+                        : 'Not connected';
+                });
+            });
+        }
+
+        function syncAll() {
+            const btn = event.target;
+            btn.textContent = 'Syncing…';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.textContent = 'Sync All Now';
+                btn.disabled = false;
+                alert('All channels synced successfully.');
+            }, 1200);
+        }
+
+        /* ---------- INIT ---------- */
+        renderNav();
+    </script>
+
+</body>
+</html>
