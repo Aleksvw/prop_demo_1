@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coastal Key Management · Essentials Demo</title>
+    <title>Coastal Key Management · Essentials Package</title>
     <style>
         /* ---------- RESET & BASE ---------- */
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -29,15 +29,10 @@
             line-height: 1.5;
             color: var(--black);
             font-size: 16px;
+            padding-bottom: 44px; /* space for sticky bar */
         }
 
-        /* ---------- LAYOUT HELPERS ---------- */
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
         .section { padding: 5rem 0; }
         .section-tight { padding: 3.5rem 0; }
 
@@ -51,7 +46,6 @@
             padding: 0.35rem 0.8rem;
             border: 1px solid var(--black);
         }
-
         .section-label.accent { border-color: var(--turquoise); color: var(--turquoise-dark); }
 
         h2 {
@@ -61,13 +55,7 @@
             margin-bottom: 1rem;
             line-height: 1.2;
         }
-
-        h3 {
-            font-size: 1.15rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
+        h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.5rem; }
         p { color: var(--gray-700); max-width: 60ch; }
 
         /* ---------- HEADER / NAV ---------- */
@@ -78,14 +66,12 @@
             border-bottom: 1px solid var(--black);
             z-index: 100;
         }
-
         .nav-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
             height: 64px;
         }
-
         .logo {
             display: flex;
             align-items: center;
@@ -96,7 +82,6 @@
             text-decoration: none;
             color: var(--black);
         }
-
         .logo-mark {
             width: 28px;
             height: 28px;
@@ -108,7 +93,6 @@
             font-size: 0.8rem;
             font-weight: 700;
         }
-
         .nav-links {
             display: flex;
             gap: 2rem;
@@ -117,7 +101,6 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-
         .nav-links a {
             text-decoration: none;
             color: var(--black);
@@ -125,10 +108,9 @@
             padding-bottom: 0.25rem;
             border-bottom: 2px solid transparent;
             transition: border-color 0.2s;
+            cursor: pointer;
         }
-
         .nav-links a:hover { border-bottom-color: var(--turquoise); }
-
         .nav-cta {
             background: var(--black);
             color: var(--white) !important;
@@ -136,25 +118,19 @@
             border: 1px solid var(--black);
             border-bottom: 2px solid transparent !important;
         }
-
-        .nav-cta:hover {
-            background: var(--turquoise);
-            border-color: var(--turquoise);
-        }
+        .nav-cta:hover { background: var(--turquoise); border-color: var(--turquoise); }
 
         /* ---------- HERO ---------- */
         .hero {
             padding: 4rem 0 5rem;
             border-bottom: 1px solid var(--black);
         }
-
         .hero-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 3rem;
             align-items: center;
         }
-
         .hero-label {
             display: inline-block;
             font-size: 0.7rem;
@@ -166,7 +142,6 @@
             border: 1px solid var(--black);
             margin-bottom: 1.5rem;
         }
-
         .hero h1 {
             font-size: 3.2rem;
             font-weight: 500;
@@ -174,23 +149,19 @@
             line-height: 1.1;
             margin-bottom: 1.5rem;
         }
-
         .hero h1 em {
             font-style: normal;
             border-bottom: 4px solid var(--turquoise);
         }
-
         .hero p {
             font-size: 1.05rem;
             margin-bottom: 2rem;
         }
-
         .hero-actions {
             display: flex;
             gap: 1rem;
             flex-wrap: wrap;
         }
-
         .btn {
             display: inline-block;
             padding: 0.9rem 1.8rem;
@@ -202,26 +173,18 @@
             border: 1px solid var(--black);
             transition: all 0.2s;
             cursor: pointer;
+            background: transparent;
+            color: var(--black);
+            font-family: inherit;
         }
-
-        .btn-primary {
-            background: var(--black);
-            color: var(--white);
-        }
-
+        .btn-primary { background: var(--black); color: var(--white); }
         .btn-primary:hover {
             background: var(--turquoise);
             border-color: var(--turquoise);
             color: var(--black);
         }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--black);
-        }
-
+        .btn-secondary { background: transparent; color: var(--black); }
         .btn-secondary:hover { background: var(--gray-100); }
-
         .hero-image {
             width: 100%;
             aspect-ratio: 4 / 3;
@@ -229,9 +192,7 @@
             border: 1px solid var(--black);
             display: block;
         }
-
         .hero-image-wrap { position: relative; }
-
         .hero-image-wrap::after {
             content: '';
             position: absolute;
@@ -245,22 +206,18 @@
 
         /* ---------- SERVICES ---------- */
         .services { background: var(--gray-100); border-bottom: 1px solid var(--black); }
-
         .services-header { margin-bottom: 3rem; }
-
         .services-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 1.5rem;
         }
-
         .service-card {
             background: var(--white);
             border: 1px solid var(--black);
             padding: 2rem 1.5rem;
             position: relative;
         }
-
         .service-card::before {
             content: '';
             position: absolute;
@@ -270,7 +227,6 @@
             height: 3px;
             background: var(--turquoise);
         }
-
         .service-icon {
             width: 40px;
             height: 40px;
@@ -282,33 +238,24 @@
             margin-bottom: 1rem;
             background: var(--gray-100);
         }
-
         .service-card p { font-size: 0.9rem; }
 
         /* ---------- ABOUT ---------- */
         .about { border-bottom: 1px solid var(--black); }
-
         .about-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 4rem;
             align-items: center;
         }
-
         .about-image {
             width: 100%;
             aspect-ratio: 3 / 2;
             object-fit: cover;
             border: 1px solid var(--black);
         }
-
         .about-content h2 { margin-bottom: 1.5rem; }
-
-        .about-list {
-            list-style: none;
-            margin-top: 1.5rem;
-        }
-
+        .about-list { list-style: none; margin-top: 1.5rem; }
         .about-list li {
             padding: 0.6rem 0;
             border-bottom: 1px solid var(--gray-200);
@@ -317,7 +264,6 @@
             align-items: center;
             gap: 0.75rem;
         }
-
         .about-list li::before {
             content: '';
             width: 8px;
@@ -332,25 +278,19 @@
             color: var(--white);
             border-bottom: 1px solid var(--black);
         }
-
         .inquiry .section-label {
             border-color: var(--yellow);
             color: var(--yellow);
         }
-
         .inquiry h2 { color: var(--white); }
         .inquiry > .container > p { color: var(--gray-300); margin-bottom: 2rem; }
-
         .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 1.25rem;
         }
-
         .form-group { display: flex; flex-direction: column; }
-
         .form-group.full { grid-column: 1 / -1; }
-
         .form-group label {
             font-size: 0.7rem;
             text-transform: uppercase;
@@ -358,7 +298,6 @@
             margin-bottom: 0.4rem;
             color: var(--gray-300);
         }
-
         .form-group input,
         .form-group select,
         .form-group textarea {
@@ -371,17 +310,11 @@
             outline: none;
             transition: border-color 0.2s;
         }
-
         .form-group input:focus,
         .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: var(--turquoise);
-        }
-
+        .form-group textarea:focus { border-color: var(--turquoise); }
         .form-group select option { background: var(--black); }
-
         .form-group textarea { resize: vertical; min-height: 90px; }
-
         .form-submit {
             margin-top: 1.5rem;
             display: flex;
@@ -389,24 +322,20 @@
             gap: 1.5rem;
             flex-wrap: wrap;
         }
-
         .form-submit .btn {
             border-color: var(--yellow);
             background: var(--yellow);
             color: var(--black);
         }
-
         .form-submit .btn:hover {
             background: var(--turquoise);
             border-color: var(--turquoise);
         }
-
         .form-status {
             font-size: 0.85rem;
             color: var(--turquoise);
             display: none;
         }
-
         .form-status.visible { display: block; }
 
         /* ---------- FOOTER ---------- */
@@ -414,7 +343,6 @@
             padding: 3rem 0 2rem;
             border-top: 1px solid var(--black);
         }
-
         .footer-grid {
             display: flex;
             justify-content: space-between;
@@ -422,13 +350,7 @@
             gap: 2rem;
             flex-wrap: wrap;
         }
-
-        .footer-brand {
-            font-weight: 600;
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-        }
-
+        .footer-brand { font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
         .footer-note {
             font-size: 0.75rem;
             color: var(--gray-500);
@@ -440,7 +362,6 @@
             flex-wrap: wrap;
             gap: 0.5rem;
         }
-
         .demo-badge {
             display: inline-block;
             font-size: 0.6rem;
@@ -451,6 +372,38 @@
             border: 1px solid var(--turquoise);
             color: var(--turquoise-dark);
             margin-left: 0.5rem;
+        }
+
+        /* ---------- STICKY BOTTOM BAR ---------- */
+        .sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 44px;
+            background: var(--white);
+            border-top: 1px solid var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 200;
+        }
+        .sticky-bar .sticky-left { color: var(--gray-500); font-weight: 600; }
+        .sticky-bar .sticky-link {
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid var(--black);
+            padding-bottom: 1px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .sticky-bar .sticky-link:hover {
+            color: var(--turquoise-dark);
+            border-color: var(--turquoise-dark);
         }
 
         /* ---------- RESPONSIVE ---------- */
@@ -464,11 +417,13 @@
             .section { padding: 3.5rem 0; }
             h2 { font-size: 1.8rem; }
         }
+        @media (max-width: 650px) {
+            .sticky-bar { padding: 0 1rem; font-size: 0.65rem; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- ================= HEADER ================= -->
     <header>
         <div class="container nav-inner">
             <a href="#top" class="logo">
@@ -483,7 +438,6 @@
         </div>
     </header>
 
-    <!-- ================= HERO ================= -->
     <section class="hero" id="top">
         <div class="container hero-grid">
             <div>
@@ -506,7 +460,6 @@
         </div>
     </section>
 
-    <!-- ================= SERVICES ================= -->
     <section class="services section" id="services">
         <div class="container">
             <div class="services-header">
@@ -534,7 +487,6 @@
         </div>
     </section>
 
-    <!-- ================= ABOUT ================= -->
     <section class="about section" id="about">
         <div class="container about-grid">
             <img
@@ -557,7 +509,6 @@
         </div>
     </section>
 
-    <!-- ================= INQUIRY ================= -->
     <section class="inquiry section" id="inquiry">
         <div class="container">
             <span class="section-label">Get Started</span>
@@ -601,7 +552,6 @@
         </div>
     </section>
 
-    <!-- ================= FOOTER ================= -->
     <footer>
         <div class="container">
             <div class="footer-grid">
@@ -617,12 +567,16 @@
             </div>
             <div class="footer-note">
                 <span>© 2026 Coastal Key Management. All rights reserved.</span>
-                <span>Demo website <span class="demo-badge">Tier 1 · Essentials</span></span>
+                <span>Package Preview <span class="demo-badge">Essentials</span></span>
             </div>
         </div>
     </footer>
 
-    <!-- ================= SIMULATED FORM SUBMISSION ================= -->
+    <div class="sticky-bar">
+        <span class="sticky-left">Coastal Key Management · Essentials Package</span>
+        <a href="index.html" class="sticky-link">← Back to Overview</a>
+    </div>
+
     <script>
         (function () {
             const form = document.getElementById('inquiryForm');
@@ -631,8 +585,6 @@
 
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
-
-                // Simple validation feedback
                 const name = document.getElementById('name').value.trim();
                 const email = document.getElementById('email').value.trim();
 
@@ -641,7 +593,6 @@
                     return;
                 }
 
-                // Simulate sending
                 btn.textContent = 'Sending…';
                 btn.disabled = true;
 
@@ -651,7 +602,6 @@
                     btn.style.borderColor = 'var(--turquoise)';
                     status.classList.add('visible');
 
-                    // Reset after a few seconds (demo only)
                     setTimeout(function () {
                         btn.textContent = 'Send Inquiry';
                         btn.disabled = false;
