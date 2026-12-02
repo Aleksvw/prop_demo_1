@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coastal Key Management · Essentials Demo</title>
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --black: #000;
+            --white: #fff;
+            --gray-100: #f7f7f7;
+            --gray-200: #eee;
+            --gray-300: #ddd;
+            --gray-500: #666;
+            --gray-700: #333;
+            --yellow: #f5c842;
+            --turquoise: #3fbfb0;
+            --turquoise-dark: #2a9d8f;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--white);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: var(--black);
+            font-size: 16px;
+        }
+
+        /* ---------- LAYOUT HELPERS ---------- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section { padding: 5rem 0; }
+        .section-tight { padding: 3.5rem 0; }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding: 0.35rem 0.8rem;
+            border: 1px solid var(--black);
+        }
+
+        .section-label.accent { border-color: var(--turquoise); color: var(--turquoise-dark); }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        p { color: var(--gray-700); max-width: 60ch; }
+
+        /* ---------- HEADER / NAV ---------- */
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--black);
+            z-index: 100;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: -0.3px;
+            text-decoration: none;
+            color: var(--black);
+        }
+
+        .logo-mark {
+            width: 28px;
+            height: 28px;
+            background: var(--yellow);
+            border: 2px solid var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            padding-bottom: 0.25rem;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .nav-links a:hover { border-bottom-color: var(--turquoise); }
+
+        .nav-cta {
+            background: var(--black);
+            color: var(--white) !important;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid var(--black);
+            border-bottom: 2px solid transparent !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--turquoise);
+            border-color: var(--turquoise);
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            padding: 4rem 0 5rem;
+            border-bottom: 1px solid var(--black);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            padding: 0.35rem 0.8rem;
+            background: var(--yellow);
+            border: 1px solid var(--black);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 500;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            border-bottom: 4px solid var(--turquoise);
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 1.8rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--black);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--turquoise);
+            border-color: var(--turquoise);
+            color: var(--black);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--black);
+        }
+
+        .btn-secondary:hover { background: var(--gray-100); }
+
+        .hero-image {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border: 1px solid var(--black);
+            display: block;
+        }
+
+        .hero-image-wrap { position: relative; }
+
+        .hero-image-wrap::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: -12px;
+            bottom: -12px;
+            border: 2px solid var(--yellow);
+            z-index: -1;
+        }
+
+        /* ---------- SERVICES ---------- */
+        .services { background: var(--gray-100); border-bottom: 1px solid var(--black); }
+
+        .services-header { margin-bottom: 3rem; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--black);
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 48px;
+            height: 3px;
+            background: var(--turquoise);
+        }
+
+        .service-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            background: var(--gray-100);
+        }
+
+        .service-card p { font-size: 0.9rem; }
+
+        /* ---------- ABOUT ---------- */
+        .about { border-bottom: 1px solid var(--black); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+            border: 1px solid var(--black);
+        }
+
+        .about-content h2 { margin-bottom: 1.5rem; }
+
+        .about-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .about-list li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .about-list li::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--turquoise);
+            flex-shrink: 0;
+        }
+
+        /* ---------- INQUIRY FORM ---------- */
+        .inquiry {
+            background: var(--black);
+            color: var(--white);
+            border-bottom: 1px solid var(--black);
+        }
+
+        .inquiry .section-label {
+            border-color: var(--yellow);
+            color: var(--yellow);
+        }
+
+        .inquiry h2 { color: var(--white); }
+        .inquiry > .container > p { color: var(--gray-300); margin-bottom: 2rem; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .form-group { display: flex; flex-direction: column; }
+
+        .form-group.full { grid-column: 1 / -1; }
+
+        .form-group label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.4rem;
+            color: var(--gray-300);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.75rem;
+            background: transparent;
+            border: 1px solid var(--gray-500);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--turquoise);
+        }
+
+        .form-group select option { background: var(--black); }
+
+        .form-group textarea { resize: vertical; min-height: 90px; }
+
+        .form-submit {
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .form-submit .btn {
+            border-color: var(--yellow);
+            background: var(--yellow);
+            color: var(--black);
+        }
+
+        .form-submit .btn:hover {
+            background: var(--turquoise);
+            border-color: var(--turquoise);
+        }
+
+        .form-status {
+            font-size: 0.85rem;
+            color: var(--turquoise);
+            display: none;
+        }
+
+        .form-status.visible { display: block; }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            padding: 3rem 0 2rem;
+            border-top: 1px solid var(--black);
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .demo-badge {
+            display: inline-block;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            border: 1px solid var(--turquoise);
+            color: var(--turquoise-dark);
+            margin-left: 0.5rem;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 850px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .hero h1 { font-size: 2.4rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .section { padding: 3.5rem 0; }
+            h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+        <div class="container nav-inner">
+            <a href="#top" class="logo">
+                <span class="logo-mark">CK</span>
+                Coastal Key
+            </a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#inquiry" class="nav-cta">Get in Touch</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-label">Short-Term Rental Management</div>
+                <h1>Your property, <em>handled</em>.</h1>
+                <p>We manage the details so you can enjoy the returns. From guest communication to cleaning coordination, Coastal Key keeps your short-term rental running smoothly.</p>
+                <div class="hero-actions">
+                    <a href="#inquiry" class="btn btn-primary">Request a Consultation</a>
+                    <a href="#services" class="btn btn-secondary">See What We Do</a>
+                </div>
+            </div>
+            <div class="hero-image-wrap">
+                <img
+                    src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80"
+                    alt="Tropical resort with pool"
+                    class="hero-image"
+                    loading="eager"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="services section" id="services">
+        <div class="container">
+            <div class="services-header">
+                <span class="section-label accent">What We Do</span>
+                <h2>Full-service rental management.</h2>
+                <p>Everything your property needs to perform — without you lifting a finger.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">✦</div>
+                    <h3>Guest Communication</h3>
+                    <p>24/7 guest support, from booking inquiries to check-out follow-ups. We handle the messages so you don't have to.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">◈</div>
+                    <h3>Cleaning & Turnover</h3>
+                    <p>Coordinated cleaning and inspection between stays. Linens, supplies, and quality checks are all managed for you.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">◇</div>
+                    <h3>Listing Optimization</h3>
+                    <p>We refine your listing copy, photos, and pricing strategy to help your property stand out and book more nights.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="about section" id="about">
+        <div class="container about-grid">
+            <img
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80"
+                alt="Modern coastal living room"
+                class="about-image"
+                loading="lazy"
+            >
+            <div class="about-content">
+                <span class="section-label">Why Coastal Key</span>
+                <h2>Local knowledge. Personal service.</h2>
+                <p>We're a small team based on the coast, managing a curated portfolio of short-term rentals. No call centres, no automated replies — just people who know the area and care about your property.</p>
+                <ul class="about-list">
+                    <li>Transparent monthly reporting</li>
+                    <li>No hidden fees or surprise charges</li>
+                    <li>Direct line to your property manager</li>
+                    <li>Flexible packages for every portfolio size</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= INQUIRY ================= -->
+    <section class="inquiry section" id="inquiry">
+        <div class="container">
+            <span class="section-label">Get Started</span>
+            <h2>Tell us about your property.</h2>
+            <p>Fill in the form below and we'll get back to you within one business day. No obligation — just a conversation about what management could look like for you.</p>
+
+            <form id="inquiryForm" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Jane Smith" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="property">Property Location</label>
+                        <input type="text" id="property" name="property" placeholder="e.g. Cable Beach">
+                    </div>
+                    <div class="form-group">
+                        <label for="bedrooms">Bedrooms</label>
+                        <select id="bedrooms" name="bedrooms">
+                            <option value="">Select…</option>
+                            <option value="1">1 bedroom</option>
+                            <option value="2">2 bedrooms</option>
+                            <option value="3">3 bedrooms</option>
+                            <option value="4+">4+ bedrooms</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label for="message">Anything else we should know?</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your property, your goals, or any questions you have."></textarea>
+                    </div>
+                </div>
+                <div class="form-submit">
+                    <button type="submit" class="btn">Send Inquiry</button>
+                    <span class="form-status" id="formStatus">✓ Inquiry sent. We'll be in touch shortly.</span>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">Coastal Key Management</div>
+                    <p style="font-size:0.8rem; max-width: 32ch;">Short-term rental management for property owners who value peace of mind.</p>
+                </div>
+                <div style="font-size:0.8rem; line-height:1.8;">
+                    <strong style="display:block; text-transform:uppercase; letter-spacing:1px; font-size:0.7rem; margin-bottom:0.4rem;">Contact</strong>
+                    hello@coastalkey.example<br>
+                    +1 (242) 000-0000
+                </div>
+            </div>
+            <div class="footer-note">
+                <span>© 2026 Coastal Key Management. All rights reserved.</span>
+                <span>Demo website <span class="demo-badge">Tier 1 · Essentials</span></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= SIMULATED FORM SUBMISSION ================= -->
+    <script>
+        (function () {
+            const form = document.getElementById('inquiryForm');
+            const status = document.getElementById('formStatus');
+            const btn = form.querySelector('button[type="submit"]');
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Simple validation feedback
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+
+                if (!name || !email) {
+                    alert('Please fill in your name and email address.');
+                    return;
+                }
+
+                // Simulate sending
+                btn.textContent = 'Sending…';
+                btn.disabled = true;
+
+                setTimeout(function () {
+                    btn.textContent = 'Sent ✓';
+                    btn.style.background = 'var(--turquoise)';
+                    btn.style.borderColor = 'var(--turquoise)';
+                    status.classList.add('visible');
+
+                    // Reset after a few seconds (demo only)
+                    setTimeout(function () {
+                        btn.textContent = 'Send Inquiry';
+                        btn.disabled = false;
+                        btn.style.background = '';
+                        btn.style.borderColor = '';
+                        form.reset();
+                        status.classList.remove('visible');
+                    }, 4000);
+                }, 900);
+            });
+        })();
+    </script>
+
+</body>
+</html>
